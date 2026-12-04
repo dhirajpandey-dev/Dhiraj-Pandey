@@ -17,6 +17,12 @@ const SALES_EMAIL = 'sales@sensorise.net';
    Until an endpoint is set, the form shows a notice instead of sending. */
 const WHISTLEBLOWER_ENDPOINT = '';
 
+/* Invitation / password-reset links from Netlify Identity land on the homepage:
+   send them to the admin portal, where the login box completes the step. */
+if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash) && !location.pathname.startsWith('/admin')) {
+  location.replace('/admin/' + location.hash);
+}
+
 /* -------------------------------------------------------------------- */
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
