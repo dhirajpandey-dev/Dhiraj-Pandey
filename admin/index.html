@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sensorise · Content admin</title>
+  <link rel="icon" href="https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=192,h=192,fit=contain,dpr=1/f1758740737199x276646515193051940/sensorise_square_logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* light brand touches on the admin login screen */
+    body{background:#f6f9fc}
+    [class*="LoginButton"],button[class*="login"]{background:#0b2233!important;border-radius:12px!important}
+  </style>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  <script>
+    // Previews use the real website styles so editors see what visitors will see.
+    CMS.registerPreviewStyle('/assets/style.css');
+    CMS.registerPreviewStyle('/admin/preview.css');
+    const h = window.h, md = s => ({ dangerouslySetInnerHTML: { __html: window.marked ? marked.parse(s || '') : (s || '') } });
+    const list = (title, items) => items && items.size ? h('div', { className: 'pv-block' }, h('h3', {}, title), h('ul', { className: 'list' }, items.map((it, i) => h('li', { key: i }, it)).toArray())) : null;
+
+    CMS.registerPreviewTemplate('careers', createClass({
+      render() {
+        const e = this.props.entry, g = k => e.getIn(['data', k]);
+        return h('div', { className: 'pv' },
+          h('span', { className: 'eyebrow' }, (g('department') || '') + ' · ' + (g('status') || 'Open')),
+          h('h1', {}, g('title') || 'Job title'),
+          h('div', { className: 'chips' }, [g('location'), g('type'), g('mode'), g('experience')].filter(Boolean).map((c, i) => h('span', { key: i }, c))),
+          h('p', { className: 'pv-sum' }, g('summary') || ''),
+          h('div', md(g('body'))),
+          list('Responsibilities', g('responsibilities')),
+          list('Requirements', g('requirements')),
+          list('Nice to have', g('nice')));
+      }
+    }));
+    CMS.registerPreviewTemplate('news', createClass({
+      render() {
+        const e = this.props.entry, g = k => e.getIn(['data', k]), cover = g('cover'), gal = g('gallery');
+        return h('div', { className: 'pv' },
+          h('span', { className: 'eyebrow' }, (g('category') || 'News') + ' · ' + (g('date') || '')),
+          h('h1', {}, g('title') || 'Title'),
+          h('p', { className: 'pv-sum' }, g('summary') || ''),
+          cover ? h('img', { className: 'pv-cover', src: this.props.getAsset(cover).toString() }) : null,
+          h('div', md(g('body'))),
+          gal && gal.size ? h('div', { className: 'pv-gal' }, gal.map((it, i) => h('figure', { key: i }, h('img', { src: this.props.getAsset(it.get('image')).toString() }), it.get('caption') ? h('figcaption', {}, it.get('caption')) : null)).toArray()) : null);
+      }
+    }));
+  </script>
+  <script src="/assets/vendor/marked.min.js"></script>
+</body>
+</html>

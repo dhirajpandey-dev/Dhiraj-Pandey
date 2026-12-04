@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# Sensorise content admin (Decap CMS) – https://sensorise.net/admin
+# Editors sign in with their GitHub account. Only people with write access to
+# the repository below can log in and publish.
+# ---------------------------------------------------------------------------
+backend:
+  name: github
+  repo: YOUR-GITHUB-ACCOUNT/sensorise-website   # <-- change to your repository
+  branch: main
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Remove {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Delete “{{path}}”'
+
+# Draft → In review → Ready → Publish
+publish_mode: editorial_workflow
+
+site_url: https://sensorise.net
+display_url: https://sensorise.net
+logo_url: https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=384,h=77,fit=contain,dpr=2/f1758730535978x183963458013830530/sensorise_logo.webp
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  # ------------------------------------------------------------------ CAREERS
+  - name: careers
+    label: Careers – Job openings
+    label_singular: Job opening
+    description: Add, edit or close job openings. Only jobs with status “Open” (and a closing date that has not passed) appear on the Careers page.
+    folder: content/careers
+    create: true
+    extension: json
+    format: json
+    slug: '{{slug}}'
+    summary: '{{title}} · {{location}} · {{status}}'
+    sortable_fields: ['date', 'title', 'department']
+    view_filters:
+      - { label: Open, field: status, pattern: Open }
+      - { label: Closed, field: status, pattern: Closed }
+    fields:
+      - { label: Job title, name: title, widget: string }
+      - { label: Status, name: status, widget: select, options: [Open, Closed], default: Open, hint: Set to Closed to remove the job from the website without deleting it. }
+      - label: Department
+        name: department
+        widget: select
+        options: [Engineering, Product, Sales & Business Development, Operations & Supply Chain, Manufacturing, Customer Support, Finance, HR & Admin, Marketing, Other]
+        default: Engineering
+      - { label: Location, name: location, widget: string, default: 'Gurugram, Haryana' }
+      - { label: Employment type, name: type, widget: select, options: [Full-time, Part-time, Contract, Internship], default: Full-time }
+      - { label: Work mode, name: mode, widget: select, options: [On-site, Hybrid, Remote], default: On-site }
+      - { label: Experience, name: experience, widget: string, required: false, hint: 'For example: 3–5 years' }
+      - { label: Posted on, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD MMM YYYY', time_format: false }
+      - { label: Apply by (optional), name: closing, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD MMM YYYY', time_format: false, required: false, hint: The job disappears from the website automatically after this date. }
+      - { label: Short summary, name: summary, widget: text, hint: One or two sentences shown in the job list. }
+      - { label: About the role, name: body, widget: markdown, required: false, buttons: [bold, italic, link, heading-three, bulleted-list, numbered-list] }
+      - { label: Responsibilities, name: responsibilities, widget: list, required: false, field: { label: Responsibility, name: item, widget: string } }
+      - { label: Requirements, name: requirements, widget: list, required: false, field: { label: Requirement, name: item, widget: string } }
+      - { label: Nice to have, name: nice, widget: list, required: false, field: { label: Item, name: item, widget: string } }
+
+  # --------------------------------------------------------- MEDIA & INSIGHTS
+  - name: news
+    label: Press – Media & Insights
+    label_singular: Post
+    description: Company news, press releases, events, awards and articles. Published posts appear on the Media & Insights page, newest first.
+    folder: content/news
+    create: true
+    extension: json
+    format: json
+    slug: '{{year}}-{{month}}-{{slug}}'
+    summary: '{{date}} · {{category}} · {{title}}'
+    sortable_fields: ['date', 'title', 'category']
+    view_filters:
+      - { label: Press releases, field: category, pattern: Press release }
+      - { label: Events, field: category, pattern: Event }
+      - { label: Awards, field: category, pattern: Award }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Category, name: category, widget: select, options: [News, Press release, Event, Award, Article, Case study], default: News }
+      - { label: Date, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD MMM YYYY', time_format: false }
+      - { label: Short summary, name: summary, widget: text, hint: One or two sentences shown in the news list. }
+      - { label: Cover photo, name: cover, widget: image, required: false, choose_url: false, hint: 'Landscape photo, at least 1600 px wide works best.' }
+      - { label: Full story, name: body, widget: markdown, required: false }
+      - label: Photo gallery
+        name: gallery
+        widget: list
+        required: false
+        summary: '{{fields.caption}}'
+        fields:
+          - { label: Photo, name: image, widget: image, choose_url: false }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: External link (optional), name: link, widget: string, required: false, hint: 'Link to coverage elsewhere, e.g. an article or a video.' }
+      - { label: Feature at the top, name: featured, widget: boolean, default: false, required: false }

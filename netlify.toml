@@ -1,0 +1,85 @@
+# Netlify rebuilds the site whenever content is published from /admin.
+[build]
+  command = "node scripts/build-content.mjs"
+  publish = "."
+
+# Friendly admin address: sensorise.net/admin
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+# Keep old Bubble URLs working (rankings + bookmarks)
+[[redirects]]
+  from = "/products/qo-sim"
+  to = "/qosim.html"
+  status = 301
+[[redirects]]
+  from = "/products/telco-cards"
+  to = "/telecom-cards.html"
+  status = 301
+[[redirects]]
+  from = "/products/ais-140-backend"
+  to = "/ais-140-backend.html"
+  status = 301
+[[redirects]]
+  from = "/mobility"
+  to = "/track-and-trace.html"
+  status = 301
+[[redirects]]
+  from = "/intelligent-connectivity-for-intelligent-villages"
+  to = "/intelligent-villages.html"
+  status = 301
+[[redirects]]
+  from = "/industries/connected_vehicles"
+  to = "/connected-vehicles.html"
+  status = 301
+[[redirects]]
+  from = "/industries/healthcare"
+  to = "/healthcare.html"
+  status = 301
+[[redirects]]
+  from = "/industries/smart_utilities"
+  to = "/smart-utilities.html"
+  status = 301
+[[redirects]]
+  from = "/industries/surveilance"
+  to = "/surveillance.html"
+  status = 301
+[[redirects]]
+  from = "/industries/smart_infrastructure"
+  to = "/smart-infrastructure.html"
+  status = 301
+[[redirects]]
+  from = "/industries/smart_wearable"
+  to = "/smart-wearables.html"
+  status = 301
+[[redirects]]
+  from = "/media_insights"
+  to = "/media-insights.html"
+  status = 301
+[[redirects]]
+  from = "/about-us"
+  to = "/about-us.html"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy-policy.html"
+  status = 301
+[[redirects]]
+  from = "/terms-conditions"
+  to = "/terms-conditions.html"
+  status = 301
+[[redirects]]
+  from = "/refund-and-cancellation-policy"
+  to = "/refund-and-cancellation-policy.html"
+  status = 301
+[[redirects]]
+  from = "/whistleblower"
+  to = "/whistleblower.html"
+  status = 301
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
