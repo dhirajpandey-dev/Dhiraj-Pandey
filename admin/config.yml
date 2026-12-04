@@ -1,11 +1,12 @@
 # ---------------------------------------------------------------------------
 # Sensorise content admin (Decap CMS) – https://sensorise.net/admin
-# Editors sign in with their GitHub account. Only people with write access to
-# the repository below can log in and publish.
+# Repository: github.com/dhirajpandey-dev/Dhiraj-Pandey
+# Only people you invite in Netlify Identity can log in and publish.
 # ---------------------------------------------------------------------------
 backend:
-  name: github
-  repo: YOUR-GITHUB-ACCOUNT/sensorise-website   # <-- change to your repository
+  # Editors log in with an email + password that you create by inviting them
+  # in Netlify (Identity → Invite users). No GitHub account needed.
+  name: git-gateway
   branch: main
   commit_messages:
     create: 'Add {{collection}} “{{slug}}”'
@@ -13,6 +14,9 @@ backend:
     delete: 'Remove {{collection}} “{{slug}}”'
     uploadMedia: 'Upload “{{path}}”'
     deleteMedia: 'Delete “{{path}}”'
+  # Fallback: to log in with GitHub accounts instead, replace the two lines above with
+  #   name: github
+  #   repo: dhirajpandey-dev/Dhiraj-Pandey
 
 # Draft → In review → Ready → Publish
 publish_mode: editorial_workflow
