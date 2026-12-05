@@ -7,7 +7,7 @@
   "mode": "On-site",
   "experience": "3–5 years",
   "date": "2026-12-01",
-  "summary": "This is an example job showing how a posting looks. It is set to Closed so it does not appear on the website.",
+  "summary": "This is an example job showing how a posting looks. It is set to Closed so it does not appear on the website.\n\n",
   "body": "We are looking for an engineer to build firmware and applets for our multi-profile M2M SIM products.",
   "responsibilities": [
     "Develop and test SIM applet features",
