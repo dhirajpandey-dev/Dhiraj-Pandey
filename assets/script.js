@@ -673,6 +673,17 @@ if (careersApp) {
     if (!fd.get('consent')) return say('Please tick the consent box to continue.');
     if (location.protocol === 'file:') return say('Applications are sent once the site is live on Netlify.');
     const btn = $('button[type=submit]', form); btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+    const reset = () => { btn.disabled = false; btn.firstChild.textContent = 'Submit application '; };
+    // one application per person per position: ask the server before sending
+    try {
+      const c = await fetch('/api/check-application', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: fd.get('email'), phone: fd.get('phone'), position: fd.get('position') }) });
+      const j = c.ok ? await c.json() : {};
+      if (j.duplicate) {
+        reset(); track('duplicate_application', { position: fd.get('position') });
+        const on = j.appliedOn ? ' on ' + new Date(j.appliedOn).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        return say(`You have already applied for this position${on}. Our HR team has your application and will contact you if it’s a match. You can still apply for other openings.`);
+      }
+    } catch (_) { /* check unavailable: let the application through, the server will still flag repeats */ }
     try {
       const r = await fetch('/', { method: 'POST', body: fd });
       if (!r.ok) throw new Error(r.status);
