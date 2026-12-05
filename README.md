@@ -111,3 +111,5 @@ Partner operator cards and their positions are set in the `ops` list there; logo
 - **Images** load from your existing Bubble image CDN. If you stop using Bubble, download them into `assets/` and update the URLs.
 - **Legal pages** contain the exact text from the live site. Note that the Privacy and Refund policies name "Sensorise Mobility Solutions" as the company.
 - After launch, submit `https://sensorise.net/sitemap.xml` in Google Search Console.
+
+  
