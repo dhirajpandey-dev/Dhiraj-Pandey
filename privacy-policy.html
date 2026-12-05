@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
+<script>(function(){var M={"connected-vehicles": "photo-1766785368863-f2188a8c8b32", "healthcare": "photo-1758691462668-046fd85ceac9", "smart-utilities": "photo-1509391111737-9b07f052f6b6", "surveillance": "photo-1758461265346-db7c11c0cde7", "smart-infrastructure": "photo-1782743549510-926bf57fc98c", "smart-wearables": "photo-1762768752302-8b7a2a04b68e", "ais-140": "photo-1759674406716-9645dcddd353", "home-why": "photo-1782338938777-908f4e1db3be", "track-and-trace": "photo-1780000291226-53f5543c1bfb", "intelligent-villages": "photo-1633410195091-bd66114cef5f"};
+function fb(i){var s=i.getAttribute('src')||'',m=s.match(/assets\/img\/([\w-]+)\.jpg/);if(!m||!M[m[1]]||i.dataset.fb)return;i.dataset.fb=1;
+var w=(s.match(/[?&]w=(\d+)/)||[])[1]||1600,h=(s.match(/[?&]h=(\d+)/)||[])[1]||900;
+i.src='https://images.unsplash.com/'+M[m[1]]+'?auto=format&fit=crop&crop=entropy&w='+w+'&h='+h+'&q=80';}
+document.addEventListener('error',function(e){if(e.target&&e.target.tagName==='IMG')fb(e.target);},true);
+if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.images,fb);});})();</script>
 <title>Privacy Policy | Sensorise</title>
 <meta name="description" content="How Sensorise collects, uses, shares and protects your personal information.">
 <link rel="canonical" href="https://sensorise.net/privacy-policy.html">

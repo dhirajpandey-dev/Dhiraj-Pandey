@@ -63,6 +63,9 @@ The site's repository is **github.com/dhirajpandey-dev/Dhiraj-Pandey**, linked t
 - Netlify Forms has monthly limits on submissions and uploaded file storage that depend on your Netlify plan; check *Netlify → Forms → Usage*. The Careers form accepts CVs up to 5 MB.
 - `netlify.toml` also redirects the old Bubble page addresses (for example `/products/qo-sim`) to the new pages, so existing links and Google rankings keep working.
 
+## Website photos (assets/img)
+All photos on the pages come from `assets/img/`. To change one, upload your own photo to that folder on GitHub with exactly the same file name (see `assets/img/README.md` for the list). Any size works; Netlify resizes and crops it automatically. If a file is missing, the original stock photo is shown instead.
+
 ## 1. Turn on Google Analytics (5 minutes)
 
 1. Go to https://analytics.google.com → **Admin** → **Create** → **Property** and name it "Sensorise".
