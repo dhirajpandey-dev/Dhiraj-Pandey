@@ -1,0 +1,37 @@
+# One-time helper: downloads the website's current photos into assets/img.
+# Run it from GitHub: Actions -> "Download website photos" -> Run workflow.
+# It never overwrites a photo that is already in assets/img, so your own photos are safe.
+name: Download website photos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download missing photos
+        run: |
+          mkdir -p assets/img
+          get() {
+            if [ -f "assets/img/$1.jpg" ]; then echo "keep   $1.jpg (already there)"; return; fi
+            curl -fsSL "https://images.unsplash.com/$2?fm=jpg&fit=crop&crop=entropy&w=2400&h=1440&q=85" -o "assets/img/$1.jpg"
+            echo "added  $1.jpg"
+          }
+          get connected-vehicles   photo-1766785368863-f2188a8c8b32
+          get healthcare           photo-1758691462668-046fd85ceac9
+          get smart-utilities      photo-1509391111737-9b07f052f6b6
+          get surveillance         photo-1758461265346-db7c11c0cde7
+          get smart-infrastructure photo-1782743549510-926bf57fc98c
+          get smart-wearables      photo-1762768752302-8b7a2a04b68e
+          get ais-140              photo-1759674406716-9645dcddd353
+          get home-why             photo-1782338938777-908f4e1db3be
+          get track-and-trace      photo-1780000291226-53f5543c1bfb
+          get intelligent-villages photo-1633410195091-bd66114cef5f
+      - name: Save to the repository
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img
+          git diff --cached --quiet && echo "Nothing new to save" || (git commit -m "Add website photos to assets/img" && git push)
