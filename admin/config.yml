@@ -36,6 +36,7 @@ collections:
     description: Add, edit or close job openings. Only jobs with status “Open” (and a closing date that has not passed) appear on the Careers page.
     folder: content/careers
     create: true
+    delete: true
     extension: json
     format: json
     slug: '{{slug}}'
@@ -71,6 +72,7 @@ collections:
     description: Company news, press releases, events, awards and articles. Published posts appear on the Media & Insights page, newest first.
     folder: content/news
     create: true
+    delete: true
     extension: json
     format: json
     slug: '{{year}}-{{month}}-{{slug}}'
@@ -97,3 +99,4 @@ collections:
           - { label: Caption, name: caption, widget: string, required: false }
       - { label: External link (optional), name: link, widget: string, required: false, hint: 'Link to coverage elsewhere, e.g. an article or a video.' }
       - { label: Feature at the top, name: featured, widget: boolean, default: false, required: false }
+      - { label: Hide from website, name: draft, widget: boolean, default: false, required: false, hint: 'Turn on to take this post off the website without deleting it.' }
