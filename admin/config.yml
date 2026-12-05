@@ -58,7 +58,7 @@ collections:
       - { label: Work mode, name: mode, widget: select, options: [On-site, Hybrid, Remote], default: On-site }
       - { label: Experience, name: experience, widget: string, required: false, hint: 'For example: 3–5 years' }
       - { label: Posted on, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD MMM YYYY', time_format: false }
-      - { label: Apply by (optional), name: closing, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD MMM YYYY', time_format: false, required: false, hint: The job disappears from the website automatically after this date. }
+      - { label: Apply by, name: closing, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD MMM YYYY', time_format: false, required: false, hint: The job disappears from the website automatically after this date. }
       - { label: Short summary, name: summary, widget: text, hint: One or two sentences shown in the job list. }
       - { label: About the role, name: body, widget: markdown, required: false, buttons: [bold, italic, link, heading-three, bulleted-list, numbered-list] }
       - { label: Responsibilities, name: responsibilities, widget: list, required: false, field: { label: Responsibility, name: item, widget: string } }
@@ -97,6 +97,6 @@ collections:
         fields:
           - { label: Photo, name: image, widget: image, choose_url: false }
           - { label: Caption, name: caption, widget: string, required: false }
-      - { label: External link (optional), name: link, widget: string, required: false, hint: 'Link to coverage elsewhere, e.g. an article or a video.' }
+      - { label: External link, name: link, widget: string, required: false, hint: 'Link to coverage elsewhere, e.g. an article or a video.' }
       - { label: Feature at the top, name: featured, widget: boolean, default: false, required: false }
       - { label: Hide from website, name: draft, widget: boolean, default: false, required: false, hint: 'Turn on to take this post off the website without deleting it.' }

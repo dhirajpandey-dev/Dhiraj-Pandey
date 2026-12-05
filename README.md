@@ -33,7 +33,11 @@ The site's repository is **github.com/dhirajpandey-dev/Dhiraj-Pandey**, linked t
 1. **Turn on logins.** In the project, open **Manage** and search "Identity" in *Find a setting*. Click **Enable Identity**, then set **Registration** to **Invite only**.
 2. **Let logins publish.** In the Identity settings, under **Services → Git Gateway**, click **Enable Git Gateway**.
 3. **Create logins.** Open the **Identity** tab → **Invite users** → enter each team member's email. They receive an email, click the link, choose a password, and land in the admin portal. To remove someone, open their name in the Identity list and delete the user.
-4. **Email job applications to HR.** In **Manage → Forms**, enable form detection if asked, then trigger a new deploy once. Under **Form notifications → Add notification → Email notification**, choose the form **job-application** and enter **Dhiraj.pandey@gmail.com**.
+4. **Email form submissions.** In **Project configuration → Notifications → Emails and webhooks → Form submission notifications**, click **Add notification → Email notification** three times:
+   - Form **job-application** → **hr@sensorise.net**
+   - Form **whistleblower** → **hr@sensorise.net**
+   - Form **enquiry** → **sales@sensorise.net**
+   Emails come from formresponses@netlify.com, so ask IT to allow that address (check spam the first time). Every submission is also kept in **Forms** in Netlify.
 
 ### Day-to-day use (for editors)
 1. Go to **sensorise.net/admin** (or sensorise.netlify.app/admin) and log in with your email and password.
@@ -71,7 +75,7 @@ All photos on the pages come from `assets/img/`. To change one, upload your own 
 1. Go to https://analytics.google.com → **Admin** → **Create** → **Property** and name it "Sensorise".
 2. Choose **Web**, enter `sensorise.net`, and create the data stream.
 3. Copy the **Measurement ID** (looks like `G-AB12CD34EF`).
-4. Open `assets/script.js` and replace `G-XXXXXXXXXX` on the line `const GA_ID = 'G-XXXXXXXXXX';`.
+4. On GitHub, open `assets/site-config.js`, click the pencil (Edit), replace `G-XXXXXXXXXX` with your ID (keep the quotes), and click **Commit changes**.
 
 That's all. Every page is tracked automatically. The site also sends these events:
 
@@ -88,18 +92,11 @@ In GA4, go to Admin → Events and mark `generate_lead` as a **key event** so le
 In GA4: **Reports → Acquisition → Traffic acquisition** → top-right **Share this report → Schedule email** → set **Frequency: Weekly** and add the recipients.
 Only GA admins can schedule emails, and a schedule lasts up to 12 months — renew it once a year.
 
-## 3. Connect the enquiry form
+## 3. Enquiry form
+Connected to Netlify Forms (form name **enquiry**). Every enquiry is saved in **Netlify → Forms → enquiry** and emailed to sales@sensorise.net (see step 4 of the CMS setup). Fields: `name, email, company, phone, usecase, quantity, message, page`.
 
-By default the form opens the visitor's email app addressed to `sales@sensorise.net`.
-To receive enquiries directly, set `ENQUIRY_ENDPOINT` in `assets/script.js` to your form backend URL
-(your CRM webhook, Formspree, or your own API). The form sends JSON with:
-`name, email, company, phone, usecase, quantity, message, page`.
-
-## 4. Connect the whistleblower form (required before going live)
-
-The whistleblower form must post to a **secure** backend so reports stay anonymous.
-Set `WHISTLEBLOWER_ENDPOINT` in `assets/script.js`. It sends `multipart/form-data` with
-`type, date, description, evidence` (files). Until it's set, the form shows a notice pointing to legal@sensorise.net.
+## 4. Whistleblower form
+Connected to Netlify Forms (form name **whistleblower**) and emailed to hr@sensorise.net. Fields: `type, date, description, evidence` (one file, up to 8 MB). The form asks for no name or contact details. Note: like any website, Netlify records the sender's IP address with each submission; it is visible only to people with access to the Netlify account, so keep that access limited.
 
 ## 5. The homepage globe
 
