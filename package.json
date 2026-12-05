@@ -1,0 +1,8 @@
+{
+  "name": "sensorise-website",
+  "private": true,
+  "type": "module",
+  "description": "Sensorise website – static pages, Decap CMS content and Netlify Functions",
+  "scripts": { "build": "node scripts/build-content.mjs" },
+  "dependencies": { "@netlify/blobs": "^11.1.12" }
+}

@@ -28,23 +28,33 @@ Your team can publish job openings and news from **https://sensorise.net/admin**
 - Jobs show on the site only while their status is **Open**. A job with an **Apply by** date disappears automatically after that date (at the next publish or deploy).
 - Job applications (with the CV file) are collected by **Netlify Forms**: you can see them under *Netlify → Forms → job-application*, download CVs, and get each one by email.
 
-### One-time setup (about 30 minutes, for whoever manages IT)
-1. **Put the site on GitHub.** Create a repository (it can be private), for example `sensorise-website`, and upload everything in this folder.
-2. **Connect Netlify.** In Netlify choose *Add new project → Import an existing project → GitHub* and pick the repository. The build settings are read from `netlify.toml` automatically. Then connect your domain (sensorise.net) under *Domain management*.
-3. **Allow GitHub login for the admin portal.**
-   - On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*.
-     Homepage URL: `https://sensorise.net` · Authorization callback URL: `https://api.netlify.com/auth/done`
-   - Copy the Client ID and Client secret into Netlify: *Project configuration → Access & security → OAuth → Install provider → GitHub*.
-4. **Point the admin portal at your repository.** In `admin/config.yml`, change `repo: YOUR-GITHUB-ACCOUNT/sensorise-website` to your repository name and commit.
-5. **Give your team access.** Each editor needs a free GitHub account. Add them under *GitHub repository → Settings → Collaborators* with **Write** access. Remove someone the same way to revoke access.
-6. **Turn on application emails.** In Netlify: *Forms* → enable form detection (if asked) → redeploy once → *Form notifications → Add notification → Email* → choose the form **job-application** and enter your HR email address. Do the same for any other form you want emailed.
+### One-time setup (in Netlify)
+The site's repository is **github.com/dhirajpandey-dev/Dhiraj-Pandey**, linked to the Netlify project **sensorise**.
+1. **Turn on logins.** In the project, open **Manage** and search "Identity" in *Find a setting*. Click **Enable Identity**, then set **Registration** to **Invite only**.
+2. **Let logins publish.** In the Identity settings, under **Services → Git Gateway**, click **Enable Git Gateway**.
+3. **Create logins.** Open the **Identity** tab → **Invite users** → enter each team member's email. They receive an email, click the link, choose a password, and land in the admin portal. To remove someone, open their name in the Identity list and delete the user.
+4. **Email job applications to HR.** In **Manage → Forms**, enable form detection if asked, then trigger a new deploy once. Under **Form notifications → Add notification → Email notification**, choose the form **job-application** and enter **Dhiraj.pandey@gmail.com**.
 
 ### Day-to-day use (for editors)
-1. Go to **sensorise.net/admin** and click *Login with GitHub*.
+1. Go to **sensorise.net/admin** (or sensorise.netlify.app/admin) and log in with your email and password.
 2. Choose **Careers – Job openings** or **Press – Media & Insights**, then *New*.
 3. Fill in the fields, add photos (drag and drop), and check the preview on the right.
 4. Click *Save*, then set the status to *Ready* and click **Publish**. The site updates in about a minute.
 5. To take a job down, open it and set **Status → Closed**, then publish.
+
+### Fix, hide, delete or repost a job or news post
+- **Fix a mistake:** open the post, correct it, click *Save*, then **Publish** again. The live page updates in about a minute, with no need to delete it.
+- **Hide without deleting:** jobs → set **Status → Closed**; news → turn on **Hide from website**. Publish. Turn it back on/Open any time to repost it.
+- **Delete for good:** open the post and use the menu next to *Publish* (top right) → **Delete published entry**. For a post that was never published, use **Delete unpublished entry** (or *Delete changes* to drop only your latest edits).
+- **Repost:** create a *New* entry (or open the old one, change the date, and publish).
+
+### Repeat job applications (automatic)
+- The Careers form allows **one application per person per position**. A person is recognised by their **email address or phone number**, so changing only one of them does not get round it. Applying for a *different* position is allowed.
+- When someone tries to apply again, the form stops them and says they have already applied, with the date. HR does not receive the repeat.
+- As a backstop (for example if someone submits by other means), a server function checks every application after it arrives and moves repeats to the form's **Spam** tab in *Netlify → Forms → job-application*. To turn this on, create a token in *Netlify → User settings → Applications → Personal access tokens → New access token* and add it under *Site configuration → Environment variables* as `NETLIFY_AUTH_TOKEN`, then redeploy. Without the token, repeats are still blocked at the form and are logged in *Logs → Functions*.
+- If a repeat was genuine, open the Spam tab and mark it **Verified**; it will not be flagged again.
+- The rule lasts **180 days** per position. To change this, add an environment variable `APPLY_COOLDOWN_DAYS` (for example `365`).
+- Emails and phone numbers are stored only as one-way codes (hashes) in Netlify Blobs, not as readable text.
 
 ### Notes
 - Your 25 existing news items were moved into `content/news/` so everything is managed in one place. Most only have a title and summary; open them in the admin to add full stories or photos.
@@ -101,4 +111,3 @@ Partner operator cards and their positions are set in the `ops` list there; logo
 - **Images** load from your existing Bubble image CDN. If you stop using Bubble, download them into `assets/` and update the URLs.
 - **Legal pages** contain the exact text from the live site. Note that the Privacy and Refund policies name "Sensorise Mobility Solutions" as the company.
 - After launch, submit `https://sensorise.net/sitemap.xml` in Google Search Console.
-Updated 4 Dec.

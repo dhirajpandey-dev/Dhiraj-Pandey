@@ -3,6 +3,11 @@
   command = "node scripts/build-content.mjs"
   publish = "."
 
+# Server-side checks (duplicate job applications)
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # Friendly admin address: sensorise.net/admin
 [[redirects]]
   from = "/admin"
