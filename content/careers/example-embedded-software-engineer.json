@@ -1,0 +1,23 @@
+{
+  "title": "Example: Embedded Software Engineer (template – delete me)",
+  "status": "Closed",
+  "department": "Engineering",
+  "location": "Gurugram, Haryana",
+  "type": "Full-time",
+  "mode": "On-site",
+  "experience": "3–5 years",
+  "date": "2026-12-01",
+  "summary": "This is an example job showing how a posting looks. It is set to Closed so it does not appear on the website.\n\n",
+  "body": "We are looking for an engineer to build firmware and applets for our multi-profile M2M SIM products.",
+  "responsibilities": [
+    "Develop and test SIM applet features",
+    "Work with device makers on integration"
+  ],
+  "requirements": [
+    "Experience with C/C++ or Java Card",
+    "Understanding of GSM/LTE basics"
+  ],
+  "nice": [
+    "Experience with GSMA eSIM specifications"
+  ]
+}
