@@ -999,3 +999,5 @@ header.scrolled .topbar{height:0;border-color:transparent}
   .post-gal{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){.job-tools{grid-template-columns:1fr}.post-gal{grid-template-columns:1fr}}
+.duo-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;box-shadow:var(--shadow-lg);background:linear-gradient(160deg,#0a6aa0,#13b3a0)}
+.banner img{background:linear-gradient(160deg,#0a6aa0,#13b3a0)}
