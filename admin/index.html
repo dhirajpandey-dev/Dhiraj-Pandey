@@ -21,6 +21,7 @@
   <script>
     // Previews use the real website styles so editors see what visitors will see.
     CMS.registerPreviewStyle('/assets/style.css');
+    CMS.registerPreviewStyle('/assets/style-2.css');
     CMS.registerPreviewStyle('/admin/preview.css');
     const h = window.h, md = s => ({ dangerouslySetInnerHTML: { __html: window.marked ? marked.parse(s || '') : (s || '') } });
     const list = (title, items) => items && items.size ? h('div', { className: 'pv-block' }, h('h3', {}, title), h('ul', { className: 'list' }, items.map((it, i) => h('li', { key: i }, it)).toArray())) : null;
