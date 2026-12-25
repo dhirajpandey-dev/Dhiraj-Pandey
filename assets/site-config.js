@@ -21,3 +21,9 @@ window.SITE_CONFIG = {
   var js = document.createElement('script'); js.src = 'assets/theme.js'; js.defer = true;
   document.head.appendChild(js);
 })();
+
+/* Live connection layer on the Connected Vehicles photo (home page and Connected Vehicles page) */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!document.querySelector('img[src*="connected-vehicles.jpg"][src*="w=1760"],img[src*="connected-vehicles.jpg"][src*="w=2400"]')) return;
+  var s = document.createElement('script'); s.src = 'assets/vehicles-fx.js'; s.defer = true; document.body.appendChild(s);
+});
