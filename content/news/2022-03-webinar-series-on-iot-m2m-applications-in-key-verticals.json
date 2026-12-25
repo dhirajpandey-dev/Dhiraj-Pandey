@@ -1,9 +1,15 @@
 {
-  "title": "Webinar series on “IoT/M2M applications in key verticals”",
+  "title": "Webinar series on “IoT/M2M applications in key application verticals”",
   "category": "Event",
   "date": "2022-03-28",
-  "summary": "Strengthening India’s M2M ecosystem through knowledge and collaboration.",
-  "body": "",
-  "gallery": [],
+  "summary": "Strengthening India’s M2M Ecosystem through Knowledge & Collaboration",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759752861191x923321378475705400/DoT_India_Telecom.jpg",
+  "body": "A webinar series on “IoT/M2M applications in key application verticals” is being organised jointly by DoT and TSDSI, in order to strengthen the M2M ecosystem in the country and facilitate wider proliferation and innovation in the sector.\nIt will disseminate awareness among key line ministries on how IoT/M2M-based technology applications can achieve efficiencies in the delivery of services to end users in a cost-effective manner and motivate them to adopt such technologies. Each webinar in this series will showcase global and domestic applications, including pilots/field trials/deployments in a focus vertical tentatively spanning transportation, Utilities, Agriculture, Health, Industry 4.0 and Smart Cities.\n\nThe first webinar in this series, focusing on the transportation segment, is scheduled on 7th April 2022 from 2:30 to 5:00 PM IST. Shri K Rajaraman, Hon’ble Secretary, Department of Telecommunications (DoT), will deliver the inaugural address in this webinar.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758724064190x728598096851649400/webinar-scaled.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

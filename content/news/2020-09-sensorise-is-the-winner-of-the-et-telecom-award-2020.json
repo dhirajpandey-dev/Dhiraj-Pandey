@@ -1,9 +1,15 @@
 {
-  "title": "Sensorise is the winner of the ET Telecom Award 2020",
+  "title": "Sensorise is the winner of ET Telecom Award 2020",
   "category": "Award",
   "date": "2020-09-19",
-  "summary": "Sensorise is the winner of the ET Telecom Award 2020",
-  "body": "",
-  "gallery": [],
+  "summary": "",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759751437245x375124808023560060/download.jpg",
+  "body": "We are delighted and proud to announce that Sensorise Digital Services has been awarded ET Telecom Award for the year 2020, in the category of ‘Best IoT Service Provider’.\nThis award was announced on the even of 18 Sep 2020 during the ET Telecom Digital Telco Virtual Summit 2020.\n\nWe are humbled with the honour bestowed and would now work even harder to give the best services to our customers at all times.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758787758527x533311698450817700/ET-Telecom.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

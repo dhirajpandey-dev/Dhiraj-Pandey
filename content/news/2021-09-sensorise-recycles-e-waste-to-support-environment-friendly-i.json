@@ -1,9 +1,15 @@
 {
-  "title": "Sensorise recycles e-waste to support environment-friendly initiatives",
+  "title": "Sensorise recycles e-waste to support environment friendly initiatives",
   "category": "News",
   "date": "2021-09-21",
   "summary": "Promoting sustainability through responsible e-waste management.",
-  "body": "",
-  "gallery": [],
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759754264257x996061410039590400/2210.i032.009.S.m005.c13.isometric%20recycling%20isolated.jpg",
+  "body": "As part of its commitment to environmental stewardship, Sensorise Digital Services Pvt. Ltd.  (Sensorise Smart Solutions) partnered with GreenZon Recycling Pvt. Ltd. for the safe and responsible recycling of 32 kg of old IT and e-waste materials. This initiative reflects Sensorise’s dedication to sustainable practices, ensuring eco-friendly disposal and contributing to a cleaner, greener future.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758724871972x187479418514256320/Sensorise-supports-recycling-initiatives-1-e1643709094331.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

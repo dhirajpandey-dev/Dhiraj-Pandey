@@ -2,8 +2,9 @@
   "title": "World IoT Day",
   "category": "Article",
   "date": "2020-04-09",
-  "summary": "World IoT Day",
-  "body": "",
+  "summary": "",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759753798603x900403521900826100/World-IoT-Day-2025-1024x576.png",
+  "body": "### QoSec: Security by Design; End-to-End Encryption\n\nIoT Devices and Solutions expose new cyber and physical attack surfaces that are much larger than the Mobile and the Internet.\n\n**Need**\n\nThe massive number of emerging use cases and the evolution in wireless networking technologies give rise to the need for managing the many diverse ecosystems and use cases that use connected objects which connect to, and are manageable from, the internet. Security is the first foundation requirement in such a situation. For implementing security, it is important that IoT devices are identified using a globally unique identity, and that the identity storage is tamper resistant. Once such a foundation is available, classification of devices and use device-based applications may be possible. Such classification can then provide a basis for assignment of Security Profiles.\n\n**Offering**\n\nSensorise QoSec is a full stack of capabilities offering end to end encryption of data communicated between the IoT device and the internet-based applications.\nQoSec Client keeps track of the pre-shared keys and security algorithms on the Device side. QoSec Server is responsible for Authenticating the client and the exchange of session keys. The IoT Application is provided session keys which enables TLS type security between any basic IoT device and the corresponding IoT Application.\n\n**USP**\n\nNo more man in the middle attacks, or worries for massive security infrastructure expenses\n\n**Contact**\n\nWrite to us at sales@sensorise.net for a demo!",
   "gallery": [],
   "featured": false
 }

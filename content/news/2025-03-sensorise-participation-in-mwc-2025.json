@@ -2,8 +2,18 @@
   "title": "Sensorise Participation in MWC 2025",
   "category": "Event",
   "date": "2025-03-04",
-  "summary": "Showcasing pioneering advancements in M2M and IoT technologies that are shaping the future of connectivity.",
-  "body": "",
-  "gallery": [],
+  "summary": "Sensorise is proud to showcase pioneering advancements in M2M and IoT technologies—solutions that are shaping the future of smart mobility, utilities, and connected infrastructure worldwide.",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758708808154x534234868436063170/mwc_barcelona_2025.jpeg",
+  "body": "We were deeply honoured to welcome Shri Jyotiraditya Scindia, Hon’ble Minister of Communications, Government of India, and Mr. Robert J. Ravi, CMD, BSNL, to the Sensorise booth at MWC Barcelona 2025.\n\nTheir presence was a powerful affirmation of Sensorise’s mission to lead India’s charge in secure, seamless, and intelligent connectivity. As we continue to transform local innovations into global solutions, Sensorise is proud to showcase pioneering advancements in M2M and IoT technologies—solutions that are shaping the future of smart mobility, utilities, and connected infrastructure worldwide.\n\nFrom eSIM orchestration to next-gen device management, our platform is built to scale, adapt, and empower industries across borders. MWC 2025 was not just a showcase—it was a celebration of India’s rising influence in the global tech ecosystem.\n\n#MWC2025 #Sensorise #GlobalConnectivity #IoT #M2M #Innovation #LocalToGlobal #SmartMobility #DigitalIndia #ConnectedFuture",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758711252680x249227192420541820/Picture1.webp",
+      "caption": ""
+    },
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758711257329x167748212613206820/Picture2.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

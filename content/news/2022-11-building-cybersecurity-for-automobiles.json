@@ -2,8 +2,14 @@
   "title": "Building Cybersecurity for Automobiles",
   "category": "Article",
   "date": "2022-11-03",
-  "summary": "Excerpts from the article published by Telematics Wire.",
-  "body": "",
-  "gallery": [],
+  "summary": "Building Cybersecurity for Automobiles : Presenting the excerpts from the article published by Telematics Wire.",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759753142174x963852925619817000/automated_cycle.jpg",
+  "body": "Sensorise continues to lead innovation in IoT M2M connectivity and lifecycle management through QoSim and QoSec. While QoSim ensures seamless multi-network connectivity and remote lifecycle management, QoSec delivers end-to-end data encryption and advanced security for connected ecosystems. Together, they empower enterprises with secure, reliable, and scalable IoT solutions, strengthening India’s digital transformation journey.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758723359290x155724056154704420/QoSec-End-to-end-data-encryption.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }
