@@ -1,7 +1,7 @@
 # Website photos: name  Unsplash-photo-id
 # Change an id here, then run the "Download website photos" workflow on the same branch.
 connected-vehicles   photo-1627912814975-2ee0fd34fa38
-healthcare           photo-1666214282459-c7dff167ecc0
+healthcare           photo-1666214280352-db292c05fd80
 smart-utilities      photo-1622801179563-94f5aa9a1c6d
 surveillance         photo-1665655034566-d0f219bd23b3
 smart-infrastructure photo-1644199187611-90eb12b874a3
