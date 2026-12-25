@@ -155,42 +155,98 @@ const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) {
   }
 }
 
-/* ---------- 23. "Our role" photo: click a topic chip to show its picture ---------- */
+/* ---------- 23. "Our role" photo: topic chips switch the picture, with a reveal and a live topic animation ---------- */
 {
-  const photo = document.querySelector('#why + .band .duo-photo') || document.querySelector('.duo-photo');
+  const photo = document.querySelector('.duo-photo');
   const chips = photo && photo.parentElement.querySelector('.chips');
   if (photo && chips) {
     const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1440&h=1080&q=80`;
     const PICS = {
-      'Telecom': ['photo-1511233744044-194342066754', 'Telecom tower with antennas'],
-      'IT': ['photo-1564457461758-8ff96e439e83', 'Bright data centre with server racks'],
-      'Cloud': ['photo-1667984390538-3dea7a3fe33d', 'Cloud computing illustration'],
-      'Security': ['photo-1633265486064-086b219458ec', 'Padlock on a keyboard'],
-      'Analytics': ['photo-1460925895917-afdab827c52f', 'Analytics dashboard on a laptop'],
-      'Embedded Design': ['photo-1555664424-778a1e5e1b48', 'Electronic components and a circuit board'],
+      'Telecom': ['photo-1511233744044-194342066754', 'Telecom tower with antennas', 'signal'],
+      'IT': ['photo-1564457461758-8ff96e439e83', 'Bright data centre with server racks', 'servers'],
+      'Cloud': ['photo-1667984390538-3dea7a3fe33d', 'Cloud computing illustration', 'upload'],
+      'Security': ['photo-1633265486064-086b219458ec', 'Padlock on a keyboard', 'scan'],
+      'Analytics': ['photo-1460925895917-afdab827c52f', 'Analytics dashboard on a laptop', 'chart'],
+      'Embedded Design': ['photo-1555664424-778a1e5e1b48', 'Electronic components and a circuit board', 'traces'],
     };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const st = document.createElement('style');
-    st.textContent = '.chips .chip-btn{cursor:pointer;user-select:none}.chips .chip-btn.on{background:linear-gradient(110deg,#74c421,#13b3a0 48%,#007bd3);border-color:transparent;color:#fff}.chips .chip-btn:focus-visible{outline:2px solid #007bd3;outline-offset:2px}.duo-photo{transition:opacity .28s ease}';
+    st.textContent = `.chips .chip-btn{cursor:pointer;user-select:none}.chips .chip-btn.on{background:linear-gradient(110deg,#74c421,#13b3a0 48%,#007bd3);border-color:transparent;color:#fff;box-shadow:0 8px 20px -10px rgba(0,123,211,.8)}.chips .chip-btn:focus-visible{outline:2px solid #007bd3;outline-offset:2px}
+.duo-stage{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3;background:linear-gradient(160deg,#0a6aa0,#13b3a0)}
+.duo-stage .duo-photo{position:absolute;inset:0;height:100%;box-shadow:none;border-radius:0;transform:scale(1.06);animation:kb 14s ease-in-out infinite alternate}
+.duo-stage .duo-photo.next{clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path .9s cubic-bezier(.65,0,.25,1);z-index:1}
+.duo-stage .duo-photo.next.go{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
+.duo-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.duo-stage .duo-tag{position:absolute;left:16px;bottom:16px;z-index:3;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);font-weight:800;font-size:.85rem;color:#0b2233;opacity:0;transform:translateY(8px);transition:all .45s}
+.duo-stage .duo-tag.show{opacity:1;transform:none}
+@keyframes kb{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+@media (prefers-reduced-motion:reduce){.duo-stage .duo-photo{animation:none}}`;
     document.head.appendChild(st);
+    /* wrap the photo in a stage */
+    const stage = document.createElement('div'); stage.className = 'duo-stage';
+    photo.parentNode.insertBefore(stage, photo); stage.appendChild(photo);
+    const cv = document.createElement('canvas'); stage.appendChild(cv);
+    const tag = document.createElement('span'); tag.className = 'duo-tag'; stage.appendChild(tag);
+    const x = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, mode = 'traces', t0 = performance.now(), vis = false;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = stage.clientWidth; H = stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+    size(); addEventListener('resize', size, { passive: true });
+    /* circuit paths for the trace animation */
+    const mkPaths = () => { const P = []; for (let k = 0; k < 9; k++) { let px = Math.random(), py = Math.random(); const pts = [[px, py]]; for (let s = 0; s < 5; s++) { if (s % 2) px = Math.min(1, Math.max(0, px + (Math.random() - .5) * .5)); else py = Math.min(1, Math.max(0, py + (Math.random() - .5) * .5)); pts.push([px, py]); } P.push(pts); } return P; };
+    let paths = mkPaths();
+    const leds = Array.from({ length: 46 }, () => [Math.random(), .2 + Math.random() * .6, Math.random() * 6, Math.random() < .5 ? '#7cf2c8' : '#6fc3ff']);
+    const parts = Array.from({ length: 40 }, () => [Math.random(), Math.random(), .25 + Math.random() * .6]);
+    const glow = (px, py, r, c) => { const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
+    function draw(now) {
+      const t = (now - t0) / 1000; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+      if (mode === 'signal') {                           /* waves from the antennas */
+        const cx = W * .72, cy = H * .3;
+        for (let r = 0; r < 4; r++) { const q = (t * .45 + r / 4) % 1; x.strokeStyle = `rgba(120,230,255,${(1 - q) * .8})`; x.lineWidth = 2.5; x.beginPath(); x.arc(cx, cy, 10 + q * W * .55, Math.PI * .75, Math.PI * 1.25); x.stroke(); x.beginPath(); x.arc(cx, cy, 10 + q * W * .55, -Math.PI * .25, Math.PI * .25); x.stroke(); }
+        glow(cx, cy, 26 + Math.sin(t * 4) * 6, 'rgba(160,240,255,.9)');
+      } else if (mode === 'servers') {                   /* blinking server lights + light sweep */
+        leds.forEach(([lx, ly, ph, c]) => { const on = Math.sin(t * 5 + ph * 3) > .3; if (on) glow(lx * W, ly * H, 7, c); });
+        const sx = ((t * .25) % 1.4 - .2) * W, g = x.createLinearGradient(sx - 120, 0, sx + 120, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(150,220,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      } else if (mode === 'upload') {                    /* data rising into the cloud */
+        parts.forEach(p => { const q = (p[1] + t * p[2] * .35) % 1, px = (p[0] * .5 + .25) * W, py = H * (1 - q); x.globalAlpha = Math.sin(q * Math.PI); glow(px, py, 6, 'rgba(120,210,255,1)'); x.fillStyle = '#fff'; x.fillRect(px - 1, py - 4, 2, 8); x.globalAlpha = 1; });
+      } else if (mode === 'scan') {                      /* security scan beam + shield pulse */
+        const sy = ((t * .4) % 1) * H, g = x.createLinearGradient(0, sy - 60, 0, sy + 4); g.addColorStop(0, 'rgba(116,196,33,0)'); g.addColorStop(1, 'rgba(116,196,33,.45)'); x.fillStyle = g; x.fillRect(0, sy - 60, W, 64); x.fillStyle = 'rgba(190,255,140,.9)'; x.fillRect(0, sy, W, 2);
+        const q = (t * .6) % 1; x.strokeStyle = `rgba(160,255,120,${1 - q})`; x.lineWidth = 3; x.beginPath(); x.arc(W * .5, H * .48, 30 + q * 140, 0, 7); x.stroke();
+      } else if (mode === 'chart') {                     /* live line chart drawing itself */
+        const n = 60, prog = Math.min(1, (t % 6) / 3.2), base = H * .82;
+        x.lineWidth = 3; x.strokeStyle = '#13b3a0'; x.shadowColor = 'rgba(19,179,160,.9)'; x.shadowBlur = 12; x.beginPath();
+        for (let k = 0; k <= n * prog; k++) { const px = W * .06 + (W * .88) * k / n, py = base - (k / n) * H * .35 - Math.sin(k * .5 + 1) * 14 - Math.sin(k * .17) * 22; k ? x.lineTo(px, py) : x.moveTo(px, py); }
+        x.stroke(); x.shadowBlur = 0;
+        const k = Math.floor(n * prog), px = W * .06 + (W * .88) * k / n, py = base - (k / n) * H * .35 - Math.sin(k * .5 + 1) * 14 - Math.sin(k * .17) * 22; glow(px, py, 16, 'rgba(255,255,255,.95)');
+      } else {                                           /* current flowing along circuit traces */
+        paths.forEach((pts, i) => {
+          x.strokeStyle = 'rgba(140,255,210,.18)'; x.lineWidth = 1.5; x.beginPath(); pts.forEach(([a, b], j) => j ? x.lineTo(a * W, b * H) : x.moveTo(a * W, b * H)); x.stroke();
+          const segs = pts.length - 1, u = ((t * .22 + i * .13) % 1) * segs, s = Math.floor(u), f = u - s, A = pts[s], B = pts[s + 1];
+          glow((A[0] + (B[0] - A[0]) * f) * W, (A[1] + (B[1] - A[1]) * f) * H, 12, 'rgba(160,255,220,.95)');
+        });
+      }
+    }
+    function loop(now) { if (!vis) return; requestAnimationFrame(loop); draw(now); }
+    new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) { size(); if (reduce) draw(performance.now() + 2000); else requestAnimationFrame(loop); } }).observe(stage);
     const orig = { src: photo.getAttribute('src'), alt: photo.alt };
-    const cache = {};
-    const pre = k => { if (PICS[k] && !cache[k]) { cache[k] = new Image(); cache[k].src = U(PICS[k][0]); } };
-    let cur = null, busy = 0;
-    const show = (src, alt) => {
-      const n = ++busy, im = new Image(); im.src = src;
-      photo.style.opacity = 0;
-      const go = () => setTimeout(() => { if (n !== busy) return; photo.src = src; photo.alt = alt; photo.style.opacity = 1; }, 280);
-      im.decode ? im.decode().then(go, go) : (im.onload = go);
+    let cur = null, front = photo, busy = 0;
+    const show = (src, alt, m, label, ev) => {
+      const n = ++busy, nx = document.createElement('img'); nx.className = 'duo-photo next'; nx.alt = alt; nx.src = src;
+      const r = stage.getBoundingClientRect(), sx = ev && ev.clientX ? ((ev.clientX - r.left) / r.width) * 100 : 50;
+      nx.style.setProperty('--cx', Math.max(0, Math.min(100, sx)) + '%'); nx.style.setProperty('--cy', ev && ev.clientX ? '100%' : '50%');
+      const go = () => { if (n !== busy) return; stage.insertBefore(nx, cv); requestAnimationFrame(() => requestAnimationFrame(() => nx.classList.add('go')));
+        mode = m; t0 = performance.now(); if (m === 'traces') paths = mkPaths(); tag.classList.remove('show'); tag.textContent = label; if (label) setTimeout(() => tag.classList.add('show'), 350);
+        setTimeout(() => { if (n !== busy) return; nx.classList.remove('next', 'go'); nx.style.clipPath = ''; front.remove(); front = nx; }, 950); };
+      nx.decode ? nx.decode().then(go, go) : (nx.onload = go);
     };
     const spans = [...chips.querySelectorAll('span')];
     spans.forEach(s => {
       const k = s.textContent.trim(); if (!PICS[k]) return;
       s.classList.add('chip-btn'); s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-pressed', 'false');
-      s.addEventListener('pointerenter', () => pre(k));
-      const act = () => {
-        if (cur === k) { cur = null; s.classList.remove('on'); s.setAttribute('aria-pressed', 'false'); show(orig.src, orig.alt); return; }
+      s.addEventListener('pointerenter', () => { const im = new Image(); im.src = U(PICS[k][0]); }, { once: true });
+      const act = ev => {
+        if (cur === k) { cur = null; spans.forEach(o => { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); }); show(orig.src, orig.alt, 'traces', '', ev); return; }
         cur = k; spans.forEach(o => { o.classList.toggle('on', o === s); o.setAttribute('aria-pressed', o === s ? 'true' : 'false'); });
-        show(U(PICS[k][0]), PICS[k][1]);
+        show(U(PICS[k][0]), PICS[k][1], PICS[k][2], k, ev);
       };
       s.addEventListener('click', act);
       s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
