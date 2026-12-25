@@ -1,4 +1,7 @@
 /* Sensorise website – home page design extras (loaded after script.js) */
+const GEO = window.SENSORISE_GEO || {};
+const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) { const n = parseInt(r, 36); for (let i = 0; i < n; i++) out.push(v); v ^= 1; } return out; };
+
 /* ---------- 19. PRODUCT VISUALS: start their animations when seen ---------- */
 {
   const pv = $$('.pvis');
@@ -10,9 +13,8 @@
 /* ---------- 20. COVERAGE WORLD MAP (lights up once when it comes into view) ---------- */
 {
   const map = $('#coverMap');
-  if (map) {
-    const M = { cols: 180, rows: 67, top: 76, step: 2, b64: 'AAAAIJsZAPD//wAAAAAABwD6B4ABAAAAAAAPgAAA/P8PAAAAAAYA/h8AAAAAAAAAuD/jH8D/PwAAAAAwsPv//wMfAADgf1D4z7gP+P8HAAAfAAD7/////z8Ig////3C+4YH/AwAA/D/5/////////+/9/////wdu+A90APB//P//////////APz///+fwgE/gAOA7+///////////wf4////f4AD4AEAAH7+/////////38/AP/4//8HeAIAAADgJ/7///////9/GACAAfj//4B/AAAACDD8////////D2AAAAQA//8/8A8AAIBA4f///////38ABwAAAOj//9//AQAAJvz/////////DzAAAAAA/P//+T8AAKD3//////////8DAQAAAED///8fAgAAwP//////////LwAAAAAA4P////EAAAD///////////8AAAAAAAD///+/AAAA4P8fPv7/////BwAAAAAA8P//fwIAAAC+/MD7/////z8GAAAAAAD///8HAAAA/jSPOP////9/EAAAAAAA8P//HwAAAOBDkP/n////vwMBAAAAAAD+//8AAAAAPDD6f/7///8xAAAAAAAA4P//DwAAAAB8APD/////P8YAAAAAAAD4/38AAAAA/AcA//////+DAQAAAAAAAP//AwAAAOD/M/j/////fwgAAAAAAADQ/xkAAAAA/v//v/////8HAAAAAAAAAP4DAgAAAPD///fz////fwAAAAAAAACAHyAAAACA//9/f/j///8DAAAAAAAAAPABAAAAAPz//+9/8P//XwAAAAAAAAAAHkAAAADA/////A/+938AAAAAAAAAAOAjGAAAAPz//99/wB9/AAAAAAAAAAAA+IMQAADA////+QP44AcEAAAAAAAAAAA6AAAAAPz//78PgAP6QAAAAAAAAAAAAA8AAADA////NwA4gB8MAAAAAAAAAACAAAAAAPz///8IAAPoAQEAAAAAAAAAAAh/AACA////fwAwgAQKAAAAAAAAAAAA+g8AAPj///8HAAQIgAEAAAAAAAAAAID/BQAAfv//PwAAAAERAAAAAAAAAAAA+P8AAADA//8DAAA0GAAAAAAAAAAAAID/HwAAAPj/HwAAgMMBAAAAAAAAAAAA/P8BAACA/38AAAAwHgAAAAAAAAAAAMD//wAAAPj/BwAAAOMEDQAAAAAAAAAA/v9/AAAA/z8AAABgCPBDAAAAAAAAAOD//w8AAPD/AQAAAAgA+AkAAAAAAAAA/P//AQAA/j8AAAAABoALAgAAAAAAAID//w8AAOD/AwAAAAAAAAEAAAAAAAAA+P9/AAAA/j8AAAAAABACAAAAAAAAAAD//wcAAPD/QwAAAACgIwAAAAAAAAAA4P9/AAAA/z8GAAAAAH8GAAAAAAAAAAD4/wMAAPD/cAAAAAD4fwAAAAAAAAAAgP8/AAAA/wcDAAAAwP8PAAAAAAAAAAD4/wEAAOD/MAAAAID//wEAAAAAAAAAgP8HAAAA/g8DAAAA+P8/AAAAAAAAAAD4PwAAAOA/AAAAAID//wcAAAAAAAAAwP8DAAAA/AMAAAAA+P9/AAAAAAAAAAD8HwAAAIAfAAAAAAD//wcAAAAAAAAAwP8AAAAA+AEAAAAA8PM/AAAAAAAAAAD8BwAAAIABAAAAAAAD+AMAAAAAAAAAwB8AAAAAAAAAAAAAAAAfAAAAAAAAAAD+AQAAAAAAAAAAAAAAsABgAAAAAAAA4AcAAAAAAAAAAAAAAAAAAAIAAAAAAAA+AAAAAAAAAAAAAAAAgAAQAAAAAAAA4AEAAAAAAAAAAAAAAAAAwAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAGAAAAAAAA8AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAA8BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=' };
-    const raw = atob(M.b64), on = i => (raw.charCodeAt(i >> 3) >> (i & 7)) & 1;
+  if (map && GEO.flat) {
+    const M = GEO.flat, cells = unRuns(M.runs);
     const cv = $('canvas', map), x = cv.getContext('2d'), pinsEl = $('.cm-pins', map);
     const CITIES = [['New Delhi', 28.6, 77.2, 1], ['London', 51.5, -.1], ['Frankfurt', 50.1, 8.7, 2], ['Dubai', 25.2, 55.3, 2], ['Singapore', 1.35, 103.8], ['Sydney', -33.9, 151.2], ['Johannesburg', -26.2, 28], ['Nairobi', -1.3, 36.8, 2], ['São Paulo', -23.5, -46.6], ['New York', 40.7, -74], ['Tokyo', 35.7, 139.7], ['Lagos', 6.5, 3.4, 2]];
     const pos = (la, lo) => [(lo + 180) / 360 * 100, (M.top - la) / (M.rows * M.step) * 100];
@@ -21,14 +23,14 @@
     const [hx, hy] = pos(CITIES[0][1], CITIES[0][2]);
     CITIES.slice(1).forEach(([, la, lo]) => { const [px, py] = pos(la, lo), mx = (hx + px) / 2, my = Math.min(hy, py) / 2 - 6; svgA += `<path class="cm-arc" vector-effect="non-scaling-stroke" d="M${hx} ${hy / 2} Q${mx} ${my} ${px} ${py / 2}"/>`; });
     pinsEl.innerHTML = svgA + '</svg>' + CITIES.map(([n, la, lo, hub], i) => { const [px, py] = pos(la, lo); return `<span class="cm-pin${hub === 1 ? ' hub' : ''}" style="left:${px}%;top:${py}%;transition-delay:${.9 + i * .08}s">${hub === 2 ? '' : `<b>${n}</b>`}</span>`; }).join('');
-    let W, H, p = 0;
+    let p = 0;
     function draw() {
-      const dpr = Math.min(devicePixelRatio || 1, 2); W = map.clientWidth; H = map.clientHeight;
+      const dpr = Math.min(devicePixelRatio || 1, 2), W = map.clientWidth, H = map.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
       const cw = W / M.cols, ch = H / M.rows, r = Math.max(.9, Math.min(cw, ch) * .34), edge = p * (W + 80) - 40;
       const dim = new Path2D(), lit = new Path2D(), glow = new Path2D();
       for (let rr = 0; rr < M.rows; rr++) for (let c = 0; c < M.cols; c++) {
-        if (!on(rr * M.cols + c)) continue;
+        if (!cells[rr * M.cols + c]) continue;
         const px = (c + .5) * cw, py = (rr + .5) * ch, P = px < edge - 30 ? lit : px < edge ? glow : dim;
         P.moveTo(px + r, py); P.arc(px, py, r, 0, 6.2832);
       }
@@ -57,4 +59,118 @@
     const top = story.getBoundingClientRect().top + scrollY, total = story.offsetHeight - innerHeight;
     lenis.scrollTo(top + total * ((k + .5) / all.length), { duration: 1.1 });
   }, true));
+}
+
+/* ---------- 22. HERO: PEARL GLOBE WITH GLOWING CITY SPIKES ---------- */
+{
+  const stage = $('#gStage'), cv = $('#pearlGlobe');
+  if (stage && cv && GEO.globe) {
+    const D = Math.PI / 180, G = GEO.globe, cells = unRuns(G.runs), land = [];
+    // rebuild the land dots (rows get shorter towards the poles so dots stay evenly spaced)
+    let idx = 0;
+    for (let lat = G.lat0; lat <= G.lat1 + 1e-9; lat += G.step) {
+      const n = Math.max(8, Math.round(360 * Math.cos(lat * D) / G.step));
+      for (let k = 0; k < n; k++, idx++) if (cells[idx] && lat <= 76 && (!coarse || (k + Math.round(lat / G.step)) % 2 === 0)) { const la = lat * D; land.push([Math.cos(la), Math.sin(la), (-180 + (k + .5) * 360 / n) * D]); }
+    }
+    // cities that get a light spike (New Delhi is the hub)
+    const CITY = [[28.6, 77.2, 1], [19.1, 72.9], [12.97, 77.6], [22.6, 88.4], [25.2, 55.3], [1.35, 103.8], [51.5, -.1], [50.1, 8.7], [-26.2, 28], [-1.3, 36.8], [6.5, 3.4], [30, 31.2], [35.7, 139.7], [22.3, 114.2], [-33.9, 151.2], [40.7, -74], [-23.5, -46.6], [55.8, 37.6], [37.8, -122.4]].map(([la, lo, hub], i) => ({ la: la * D, lo: lo * D, hub: !!hub, h: hub ? .62 : .26 + ((i * 37) % 11) / 11 * .3, ph: i * .7 }));
+    const x = cv.getContext('2d'), reduceM = reduce;
+    let S = 0, R = 0, cx = 0, cy = 0, dpr = 1, vis = true, mx = 0, my = 0, t0 = performance.now(), last = 0;
+    const minGap = coarse ? 31 : 0;
+    const STOPS = [[96, 178, 70], [30, 160, 150], [20, 115, 205]];
+    const col = u => { u = Math.max(0, Math.min(1, u)); const k = u < .5 ? 0 : 1, f = u < .5 ? u * 2 : (u - .5) * 2; return STOPS[k].map((v, i) => Math.round(v + (STOPS[k + 1][i] - v) * f)); };
+    const XB = 12, ZB = 4, PAL = [], BK = [];
+    for (let i = 0; i < XB; i++) { const [r, g, b] = col((i + .5) / XB); for (let j = 0; j < ZB; j++) { PAL.push(`rgba(${r},${g},${b},${(.3 + .7 * (j + .5) / ZB).toFixed(2)})`); BK.push([]); } }
+    // pre-drawn layers: glow sprite and the still parts of the globe
+    const glow = document.createElement('canvas'), base = document.createElement('canvas'), top = document.createElement('canvas');
+    function sprite() {
+      glow.width = glow.height = 64; const g = glow.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.25, 'rgba(190,255,150,.9)'); rg.addColorStop(.6, 'rgba(60,200,170,.35)'); rg.addColorStop(1, 'rgba(40,140,210,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+    }
+    function layers() {
+      for (const c of [base, top]) { c.width = S * dpr; c.height = S * dpr; }
+      let g = base.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      let rg = g.createRadialGradient(cx, cy, R * .82, cx, cy, R * 1.48);
+      rg.addColorStop(0, 'rgba(40,140,210,.30)'); rg.addColorStop(.45, 'rgba(60,175,165,.12)'); rg.addColorStop(1, 'rgba(96,178,70,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, R * 1.48, 0, 7); g.fill();
+      rg = g.createRadialGradient(cx - R * .32, cy - R * .36, R * .05, cx, cy, R);
+      rg.addColorStop(0, '#ffffff'); rg.addColorStop(.62, '#f4f8fc'); rg.addColorStop(.9, '#e2edf7'); rg.addColorStop(1, '#cddff0');
+      g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+      g = top.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rg = g.createRadialGradient(cx, cy, R * .78, cx, cy, R);
+      rg.addColorStop(0, 'rgba(60,140,210,0)'); rg.addColorStop(1, 'rgba(60,140,210,.22)');
+      g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+      const lg = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R); lg.addColorStop(0, 'rgba(96,178,70,.95)'); lg.addColorStop(.5, 'rgba(30,160,150,.8)'); lg.addColorStop(1, 'rgba(20,115,205,.95)');
+      g.strokeStyle = lg; g.lineWidth = 1.6; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+      rg = g.createRadialGradient(cx - R * .4, cy - R * .45, 0, cx - R * .4, cy - R * .45, R * .75); rg.addColorStop(0, 'rgba(255,255,255,.5)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+    }
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, coarse ? 1.25 : 2); S = stage.clientWidth; cv.width = S * dpr; cv.height = S * dpr;
+      R = S * (innerWidth <= 620 ? .40 : .36); cx = cy = S / 2; layers();
+    }
+    sprite(); size(); addEventListener('resize', onFrame(size));
+    stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
+    stage.addEventListener('pointerleave', () => { mx = my = 0; });
+    new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) requestAnimationFrame(frame); }).observe(stage);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && vis) requestAnimationFrame(frame); });
+
+    let lam0 = 60 * D, cP = 1, sP = 0;
+    const proj = (la, lo) => { const d = lo - lam0, cl = Math.cos(la), sl = Math.sin(la), cd = Math.cos(d); return [cx + R * cl * Math.sin(d), cy - R * (cP * sl - sP * cl * cd), sP * sl + cP * cl * cd]; };
+    const slerp = (a, b, t) => { const v = (la, lo) => [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)]; const A = v(a.la, a.lo), B = v(b.la, b.lo), w = Math.acos(Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])) || 1e-6; const s1 = Math.sin((1 - t) * w) / Math.sin(w), s2 = Math.sin(t * w) / Math.sin(w), P = [A[0] * s1 + B[0] * s2, A[1] * s1 + B[1] * s2, A[2] * s1 + B[2] * s2]; return [Math.atan2(P[2], Math.hypot(P[0], P[1])), Math.atan2(P[1], P[0])]; };
+    const trails = []; let lastTrail = 0;
+
+    function frame(now) {
+      if (!vis || document.hidden) return;
+      requestAnimationFrame(frame);
+      if (minGap && now - last < minGap) return; last = now;
+      const t = now - t0;
+      lam0 = (60 + (reduceM ? 0 : t * .005) + mx * 22) * D; const phi = (14 - my * 14) * D; cP = Math.cos(phi); sP = Math.sin(phi);
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(base, 0, 0); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // land dots, grouped by colour so the canvas draws a few batches instead of thousands of dots
+      for (const b of BK) b.length = 0;
+      const ds = Math.max(1.1, R * .0112) * (coarse ? 1.35 : 1);
+      for (let i = 0; i < land.length; i++) {
+        const p = land[i], d = p[2] - lam0, cd = Math.cos(d), z = sP * p[1] + cP * p[0] * cd; if (z <= .03) continue;
+        const px = cx + R * p[0] * Math.sin(d), py = cy - R * (cP * p[1] - sP * p[0] * cd);
+        const xb = Math.max(0, Math.min(XB - 1, ((px - cx + R) / (2 * R) * XB) | 0)), zb = Math.min(ZB - 1, (z * ZB) | 0), s = ds * (.55 + .45 * z);
+        BK[xb * ZB + zb].push(px - s / 2, py - s / 2, s);
+      }
+      for (let k = 0; k < BK.length; k++) { const b = BK[k]; if (!b.length) continue; x.fillStyle = PAL[k]; x.beginPath(); for (let i = 0; i < b.length; i += 3) x.rect(b[i], b[i + 1], b[i + 2], b[i + 2]); x.fill(); }
+      x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(top, 0, 0); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // light trails between cities (a short glowing streak travels along each arc)
+      if (!reduceM && t - lastTrail > 900) { lastTrail = t; const a = Math.random() < .6 ? CITY[0] : CITY[(Math.random() * CITY.length) | 0]; let b = CITY[1 + ((Math.random() * (CITY.length - 1)) | 0)]; if (b === a) b = CITY[5]; trails.push({ a, b, t, dur: 2400 }); }
+      x.lineCap = 'round';
+      for (let i = trails.length - 1; i >= 0; i--) {
+        const f = trails[i], p = (t - f.t) / f.dur; if (p > 1.25) { trails.splice(i, 1); continue; }
+        const head = Math.min(1, p), tail = Math.max(0, p - .35), fade = p > 1 ? 1 - (p - 1) / .25 : 1;
+        let prev = null;
+        for (let s = 0; s <= 14; s++) {
+          const u = tail + (head - tail) * s / 14, [la, lo] = slerp(f.a, f.b, u), P = proj(la, lo), lf = 1 + .2 * Math.sin(Math.PI * u);
+          const X = cx + (P[0] - cx) * lf, Y = cy + (P[1] - cy) * lf;
+          if (prev && P[2] > -.1) { x.strokeStyle = `rgba(110,215,170,${(s / 14) * .85 * fade})`; x.lineWidth = .6 + 1.8 * s / 14; x.beginPath(); x.moveTo(prev[0], prev[1]); x.lineTo(X, Y); x.stroke(); }
+          prev = P[2] > -.1 ? [X, Y] : null;
+          if (s === 14 && prev && p < 1) { const gs = 18; x.drawImage(glow, X - gs / 2, Y - gs / 2, gs, gs); }
+        }
+      }
+      // glowing spikes
+      for (const c of CITY) {
+        const P = proj(c.la, c.lo); if (P[2] <= .08) continue;
+        const pulse = reduceM ? 1 : .72 + .28 * Math.sin(t / 650 + c.ph), h = c.h * pulse * (.55 + .45 * P[2]);
+        const ex = cx + (P[0] - cx) * (1 + h), ey = cy + (P[1] - cy) * (1 + h), u = c.hub ? 0 : Math.max(0, Math.min(1, (P[0] - cx + R) / (2 * R)));
+        const [r, g, b] = col(u), lg = x.createLinearGradient(P[0], P[1], ex, ey);
+        lg.addColorStop(0, `rgba(${r},${g},${b},.95)`); lg.addColorStop(.7, `rgba(${r},${g},${b},.35)`); lg.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        const w = (c.hub ? 5 : 3.4) * (.6 + .4 * P[2]);
+        x.globalAlpha = .22; x.strokeStyle = lg; x.lineWidth = w * 3.2; x.beginPath(); x.moveTo(P[0], P[1]); x.lineTo(ex, ey); x.stroke(); x.globalAlpha = 1;
+        x.lineWidth = w; x.beginPath(); x.moveTo(P[0], P[1]); x.lineTo(ex, ey); x.stroke();
+        // ripple at the base and a glowing tip
+        const ph = ((t / 2200) + c.ph) % 1;
+        x.strokeStyle = `rgba(${r},${g},${b},${(1 - ph) * .6 * P[2]})`; x.lineWidth = 1.2; x.beginPath(); x.ellipse(P[0], P[1], 2 + ph * (c.hub ? 22 : 13), (2 + ph * (c.hub ? 22 : 13)) * (.35 + .65 * P[2]), Math.atan2(P[1] - cy, P[0] - cx) + Math.PI / 2, 0, 7); x.stroke();
+        const gs = (c.hub ? 44 : 30) * (.6 + .4 * P[2]) * (.85 + .15 * pulse); x.drawImage(glow, ex - gs / 2, ey - gs / 2, gs, gs);
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(P[0], P[1], c.hub ? 3.2 : 2.2, 0, 7); x.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
 }
