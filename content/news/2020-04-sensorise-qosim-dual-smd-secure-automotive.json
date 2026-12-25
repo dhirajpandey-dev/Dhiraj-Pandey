@@ -2,8 +2,14 @@
   "title": "Sensorise QoSim Dual SMD Secure – Automotive",
   "category": "Press release",
   "date": "2020-04-16",
-  "summary": "Sensorise QoSim Dual SMD Secure – Automotive",
+  "summary": "",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759754177187x797926483640913400/images.jpg",
   "body": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758788317963x180916147183583400/SIM-Comparison.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

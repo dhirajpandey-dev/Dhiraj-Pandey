@@ -2,8 +2,18 @@
   "title": "Sensorise – IMC 2020 Invitation",
   "category": "Event",
   "date": "2020-12-07",
-  "summary": "Sensorise – IMC 2020 Invitation",
-  "body": "",
-  "gallery": [],
+  "summary": "",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759752747358x272817774433741900/0-1.webp",
+  "body": "Sensorise invites you to visit its Virtual booth at Hall no. 7, Slide no. 3 at India Mobile Congress 2020 from 8th – 10th Dec 2020.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758725348799x715167431627329300/IMC-2020-Artwork_final-e1643711369449%20%281%29.webp",
+      "caption": ""
+    },
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758725409066x108489737514658960/IMC-2020-Artwork_final-e1643711369449%20%282%29.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

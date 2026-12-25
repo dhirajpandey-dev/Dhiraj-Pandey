@@ -2,8 +2,14 @@
   "title": "Feature Release – SenseLCM®",
   "category": "Press release",
   "date": "2020-07-09",
-  "summary": "Feature Release – SenseLCM®",
-  "body": "",
-  "gallery": [],
+  "summary": "",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759834413649x880876809602150100/download%20%282%29.jpg",
+  "body": "Sensorise announces the release of two new features on the SenseLCM® portal.\n\n### Feature-Release 1: Auto-population of MKYC details in the CCO\n\n**Purpose**\nTo improve the CCO functionality and overall user experience.\n\n**Story So Far**\nAs per DoT guidelines, Sensorise being an M2M service provider is required to collect the details of the physical custodians of QoSim®. As a result, customers had to share their Device, Vehicle and other Custodian details while raising orders. As a process, Sensorise accepted this data using the secure authentication sheet at the time of commercial subscription activation.\nCustomers had to share these details each time they raised the order, whether for Top-Up, Reactivation, Renewal or Bill Plan Change.\n\n**Challenges faced by the Customers**\n\n- Duplicity of the efforts, as data had to be shared multiple times\n- Manual data-entry prone to human errors\n- Manual errors leading to rejection of orders\n- Delayed activations due to rejections\n\n**What’s New?**\nNow, customers won’t have to share the MKYC details each time they raise an order. The details will be requested only once at the time of commercial subscription activation and for subsequent order, the data will be auto-populated in the secure authentication sheet.\n\n**Customer Delight:**\n\n- Reduction in the customers’ efforts and time, while raising subsequent orders like, for Top-Up, Reactivation, Renewal and Bill Plan change.\n- Reduction in the manual errors\n- Improved Customer Satisfaction levels\n\n### Feature-Release 2: Launch of Termination/ Permanent Disconnection CCO\n\n**Purpose**\nTo launch this much-awaited feature to raise CCO for Termination or Permanent Disconnection of the QoSim® in the SenseLCM® portal.\n\n**What’s new?**\nThis feature is released and now customers can raise the request for Termination or Permanent Disconnection of QoSim®.\n\n**Customer Delight:**\n\n- Saves customers time and effort required to write an email for PD.\n- Help keep better record thereby reducing chances of manual error.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758788049804x303801027833496400/SenseLCM-Updated.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

@@ -1,9 +1,19 @@
 {
-  "title": "Registered M2M Service Provider (M2MSP) with DoT",
+  "title": "Registered M2M service provider (M2MSP) with DoT",
   "category": "News",
   "date": "2022-06-28",
-  "summary": "Sensorise is now a registered M2M service provider with the Department of Telecommunications, Govt. of India.",
-  "body": "",
-  "gallery": [],
+  "summary": "Sensorise is now a registered M2M service provider with Department of Telecommunications (DoT), Govt. of India",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759753791795x313219450658818200/1664632619707.jpg",
+  "body": "**Background:**\nM2M service provider registration is mandatory for all players in the M2M domain to protect the interests of consumers and to enable technological benefits to one and all. National Digital Communication Policy- 2018 aims to create a robust digital communication infrastructure, enable next-generation technologies and ensure a holistic and harmonised approach for harnessing Emerging Technologies such as M2M/IoT. After considering the recommendations of TRAI on “Spectrum, Roaming and QoS related requirements in Machine-to-Machine (M2M) Communications” and views of M2M industry stakeholders, the Government has decided to issue registration of ‘M2M Service Providers (M2MSP) & WPAN/WLAN Connectivity Providers for M2M Services’.\nIn order to address concerns like interface issues with TSP, KYC, Security and encryption, all M2M service providers utilising telecom facilities from authorised TSPs should have M2MSP registration.\n\n**Ensuring Compliant M2M**\nSensorise takes active participation in bridging the gaps in standards and policies related to M2M communication and device networking for regulatories in India providing inputs to authorities such as the Telecom Engineering Centre, ITU SG 20, TRAI, Mobile Operators and the Telematics device ecosystems. We ensure that our products and services are always standards-aware.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758723817953x316199546480938000/frame.webp",
+      "caption": ""
+    },
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758723962140x381654941970472900/Make-in-india-e-sim-homepage.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }

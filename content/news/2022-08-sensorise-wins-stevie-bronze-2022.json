@@ -2,8 +2,14 @@
   "title": "Sensorise wins Stevie Bronze 2022",
   "category": "Award",
   "date": "2022-08-17",
-  "summary": "SenseIT Energy MAID — the IoT solution for frugal and reliable energy distribution automation.",
-  "body": "",
-  "gallery": [],
+  "summary": "SenseIT Energy MAID- the IoT solution for Frugal and Reliable Energy Distribution Automation.",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759752345445x203929664642918940/2022_Awards.webp",
+  "body": "Sensorise has been honoured as a Stevie Bronze winner in The 19th Annual International Business Awards® for the Energy Industry Innovation of the Year 2022 category for SenseIT Energy MAID- the IoT solution for Frugal and Reliable Energy Distribution Automation.\n\nMore than 3,700 nominations from organisations of all sizes in 71 nations were submitted this year for consideration in hundreds of categories, from PR Innovation to Information Technology, Marketing Campaigns, and more. View the full list of winners by category",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758723616228x475172554766112300/IBA22-Linkedin-Banner-v3.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }
