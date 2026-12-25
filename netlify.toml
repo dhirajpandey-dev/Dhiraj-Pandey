@@ -71,8 +71,19 @@
   status = 301
 [[redirects]]
   from = "/mobility"
-  to = "/track-and-trace.html"
+  to = "https://sensorisemobility.net/"
   status = 301
+  force = true
+[[redirects]]
+  from = "/track-and-trace"
+  to = "https://sensorisemobility.net/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/track-and-trace.html"
+  to = "https://sensorisemobility.net/"
+  status = 301
+  force = true
 [[redirects]]
   from = "/intelligent-connectivity-for-intelligent-villages"
   to = "/intelligent-villages.html"
