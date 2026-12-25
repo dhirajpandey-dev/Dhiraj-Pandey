@@ -154,3 +154,46 @@ const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) {
     requestAnimationFrame(frame);
   }
 }
+
+/* ---------- 23. "Our role" photo: click a topic chip to show its picture ---------- */
+{
+  const photo = document.querySelector('#why + .band .duo-photo') || document.querySelector('.duo-photo');
+  const chips = photo && photo.parentElement.querySelector('.chips');
+  if (photo && chips) {
+    const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1440&h=1080&q=80`;
+    const PICS = {
+      'Telecom': ['photo-1511233744044-194342066754', 'Telecom tower with antennas'],
+      'IT': ['photo-1564457461758-8ff96e439e83', 'Bright data centre with server racks'],
+      'Cloud': ['photo-1667984390538-3dea7a3fe33d', 'Cloud computing illustration'],
+      'Security': ['photo-1633265486064-086b219458ec', 'Padlock on a keyboard'],
+      'Analytics': ['photo-1460925895917-afdab827c52f', 'Analytics dashboard on a laptop'],
+      'Embedded Design': ['photo-1555664424-778a1e5e1b48', 'Electronic components and a circuit board'],
+    };
+    const st = document.createElement('style');
+    st.textContent = '.chips .chip-btn{cursor:pointer;user-select:none}.chips .chip-btn.on{background:linear-gradient(110deg,#74c421,#13b3a0 48%,#007bd3);border-color:transparent;color:#fff}.chips .chip-btn:focus-visible{outline:2px solid #007bd3;outline-offset:2px}.duo-photo{transition:opacity .28s ease}';
+    document.head.appendChild(st);
+    const orig = { src: photo.getAttribute('src'), alt: photo.alt };
+    const cache = {};
+    const pre = k => { if (PICS[k] && !cache[k]) { cache[k] = new Image(); cache[k].src = U(PICS[k][0]); } };
+    let cur = null, busy = 0;
+    const show = (src, alt) => {
+      const n = ++busy, im = new Image(); im.src = src;
+      photo.style.opacity = 0;
+      const go = () => setTimeout(() => { if (n !== busy) return; photo.src = src; photo.alt = alt; photo.style.opacity = 1; }, 280);
+      im.decode ? im.decode().then(go, go) : (im.onload = go);
+    };
+    const spans = [...chips.querySelectorAll('span')];
+    spans.forEach(s => {
+      const k = s.textContent.trim(); if (!PICS[k]) return;
+      s.classList.add('chip-btn'); s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-pressed', 'false');
+      s.addEventListener('pointerenter', () => pre(k));
+      const act = () => {
+        if (cur === k) { cur = null; s.classList.remove('on'); s.setAttribute('aria-pressed', 'false'); show(orig.src, orig.alt); return; }
+        cur = k; spans.forEach(o => { o.classList.toggle('on', o === s); o.setAttribute('aria-pressed', o === s ? 'true' : 'false'); });
+        show(U(PICS[k][0]), PICS[k][1]);
+      };
+      s.addEventListener('click', act);
+      s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+  }
+}
