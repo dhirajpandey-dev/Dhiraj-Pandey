@@ -1,0 +1,96 @@
+/* =====================================================================
+   Sensorise website – dark mode
+   Only used when a visitor switches it on (html[data-theme="dark"]).
+   The site stays light by default.
+   ===================================================================== */
+
+/* ---- colour tokens ---- */
+html[data-theme="dark"]{
+  color-scheme:dark;background:#0b1622;
+  --bg:#0b1622; --surface:#13253a; --soft:#10202f; --tint:#132e45; --tint-g:#16301f;
+  --ink:#e6eef5; --ink2:#c3d3e0; --muted:#9fb3c4; --line:#22384d;
+  --blue:#4fb0f0; --blue-d:#7cc4f5; --green-d:#8fd14a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -8px rgba(0,0,0,.5);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 30px 60px -20px rgba(0,0,0,.65);
+  --dk-chip:#1f3b56;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+
+/* smooth colour change while switching */
+html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,fill .3s ease,stroke .3s ease!important}
+
+/* ---- cards and panels that were white ---- */
+html[data-theme="dark"] :is(.dropdown,.pill,.console,.float-chip,.tile,.panel,.row img,.contact,.perk .icon,.phone .cc,.socials a,.crumbs,.stage,.band,.pair .c,.pair .s,.slide,.c-ctrl button,.rel,.card,.chips span,.bigstats,.vtabs-nav button,.pane,.seg-tabs,.tbl-wrap,.leader,.award,.filters button,.item:hover,.toc,.legal,.file-drop,.hub-node,.gimg,.jobrow,.empty-card,.job-card,.search input,.field input,.field select,.field textarea,.yr-select select,.job-tools select){background-color:var(--surface)}
+html[data-theme="dark"] :is(.field input,.field select,.field textarea,.search input,.yr-select select,.job-tools select){color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .field select,html[data-theme="dark"] :is(.yr-select,.job-tools) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239fb3c4' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+html[data-theme="dark"] .field select option{background:#13253a;color:#e6eef5}
+html[data-theme="dark"] .tile.big{background:linear-gradient(160deg,#16314a 0%,#13253a 60%)}
+html[data-theme="dark"] .feat-list div{background:rgba(19,37,58,.85)}
+html[data-theme="dark"] .panel::before{opacity:.12}
+html[data-theme="dark"] .pair .c{background:#2a1c22;border-color:#4a2a33}
+html[data-theme="dark"] .pair .s{background:linear-gradient(90deg,#16301f,#132e45)}
+html[data-theme="dark"] .notice{background:#2b2414;border-color:#5a4a22;color:var(--ink)}
+html[data-theme="dark"] .award .medal{background:#3a3016}
+html[data-theme="dark"] .big-quote div:first-child{background:linear-gradient(160deg,#132e45,#13253a)}
+html[data-theme="dark"] .big-quote div:last-child{background:linear-gradient(160deg,#16301f,#13253a)}
+html[data-theme="dark"] table.cmp tbody tr:hover{background:#172c42}
+html[data-theme="dark"] .t-year::before{background:var(--bg)}
+html[data-theme="dark"] :is(.global-band){background:linear-gradient(120deg,#122a40,#13291f)}
+html[data-theme="dark"] .india-visual{background:linear-gradient(160deg,#12304a,#16301f)}
+html[data-theme="dark"] :is(.india-visual .cap,.glass,.gstatus,.ol-card,.st-cap){background:rgba(19,37,58,.92);border-color:var(--line)}
+html[data-theme="dark"] :is(form,.thanks){background:linear-gradient(160deg,#12283c,#142a1f);border-color:var(--line)}
+html[data-theme="dark"] .core-in{background:var(--surface)}
+html[data-theme="dark"] .hub-core .ring{background:conic-gradient(#ff9933 0 120deg,#2a3f53 120deg 240deg,#138808 240deg 360deg)}
+
+/* ---- elements that used the dark ink colour as a background ---- */
+html[data-theme="dark"] .btn-primary{background:linear-gradient(110deg,#5fae22,#0f9f8f 50%,#0a73c4);color:#fff;box-shadow:0 10px 26px -12px rgba(15,159,143,.7)}
+html[data-theme="dark"] :is(.eyebrow b,.row:hover .go,.socials a:hover,.to-top,.toast,.pair .mid i,.c-ctrl button:hover,.vtabs-nav button[aria-selected="true"],.seg-tabs button[aria-selected="true"],.filters button[aria-pressed="true"],.item:hover .go,.zoom-ic,.lb-close,.jobrow:hover .go,.pv-toast){background:var(--dk-chip);border-color:var(--dk-chip);color:#fff}
+html[data-theme="dark"] .to-top{box-shadow:0 0 0 1px #2c4b68}
+html[data-theme="dark"] .cta-band .btn-primary{background:#fff;color:#0b2233}
+
+/* ---- header ---- */
+html[data-theme="dark"] header{background:#0e1c2a;border-color:var(--line)}
+html[data-theme="dark"] header .nav{background:rgba(14,28,42,.82)}
+html[data-theme="dark"] .topbar{background:#0a1520;border-color:var(--line)}
+html[data-theme="dark"] .dropdown{border-color:var(--line);box-shadow:var(--shadow-lg)}
+html[data-theme="dark"] .mobile-menu{background:rgba(11,22,34,.98)}
+html[data-theme="dark"] .burger{background:#16293d}
+/* the Sensorise logo is dark artwork: show it in white */
+html[data-theme="dark"] :is(header .logo img,footer .logo img){filter:brightness(0) invert(1)}
+
+/* ---- hero backgrounds ---- */
+html[data-theme="dark"] .mesh::before{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)}
+html[data-theme="dark"] .blob{opacity:.16}
+html[data-theme="dark"] .pill{border-color:var(--line)}
+
+/* ---- logo strips: keep logos on light tiles so every brand stays visible ---- */
+html[data-theme="dark"] .logos{background:#0e1c2a;border-color:var(--line)}
+html[data-theme="dark"] .logo-tile{background:#fff;border-radius:14px;padding:6px 14px;opacity:.85}
+html[data-theme="dark"] .panel .plogo{background:#fff;border-radius:12px;padding:8px 12px;height:58px}
+
+/* ---- footer ---- */
+html[data-theme="dark"] footer{background:#09131d;border-color:var(--line)}
+
+/* ---- islands that stay light (illustrations, map labels, photos' frames) ---- */
+html[data-theme="dark"] :is(.pvis,.cm-pin b,.lightbox img,.hub-node img,.gimg img){
+  --ink:#0b2233; --ink2:#2a4255; --muted:#5d7385; --line:#e2eaf1; --surface:#fff; --soft:#eef4f9; --blue:#007bd3;
+}
+html[data-theme="dark"] .pv-phone{box-shadow:0 0 0 1.5px #2c4b68,0 40px 60px -30px rgba(0,0,0,.7)}
+html[data-theme="dark"] .pv-profiles span,html[data-theme="dark"] .pv-float,html[data-theme="dark"] .pv-dash{color:#0b2233}
+
+/* ---- story section ---- */
+html[data-theme="dark"] .st-title{color:#4f6880}
+html[data-theme="dark"] .st-item:hover .st-title{color:var(--ink2)}
+html[data-theme="dark"] .st-item.active .st-title{color:var(--ink)}
+
+/* ---- the dark-mode switch itself ---- */
+.theme-toggle{position:relative;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;overflow:hidden;transition:background-color .3s,border-color .3s,transform .2s}
+.theme-toggle:hover{transform:translateY(-1px);border-color:var(--blue)}
+.theme-toggle:focus-visible{outline:3px solid rgba(0,123,211,.45);outline-offset:2px}
+.theme-toggle svg{position:absolute;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.theme-toggle .moon{transform:translateY(0) rotate(0);opacity:1}
+.theme-toggle .sun{transform:translateY(28px) rotate(-90deg);opacity:0;color:#f5c542}
+html[data-theme="dark"] .theme-toggle .moon{transform:translateY(-28px) rotate(90deg);opacity:0}
+html[data-theme="dark"] .theme-toggle .sun{transform:translateY(0) rotate(0);opacity:1}
+@media (max-width:620px){.theme-toggle{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.theme-toggle svg{transition:none}}

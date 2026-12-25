@@ -10,3 +10,14 @@ window.SITE_CONFIG = {
   GA_ID: 'G-XXXXXXXXXX'
 
 };
+
+/* =====================================================================
+   Light / dark mode (the website is light by default; visitors can switch)
+   ===================================================================== */
+(function () {
+  try { if (localStorage.getItem('sensorise-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/theme-dark.css';
+  document.head.appendChild(css);
+  var js = document.createElement('script'); js.src = 'assets/theme.js'; js.defer = true;
+  document.head.appendChild(js);
+})();
