@@ -238,18 +238,36 @@ const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) {
         setTimeout(() => { if (n !== busy) return; nx.classList.remove('next', 'go'); nx.style.clipPath = ''; front.remove(); front = nx; }, 950); };
       nx.decode ? nx.decode().then(go, go) : (nx.onload = go);
     };
-    const spans = [...chips.querySelectorAll('span')];
-    spans.forEach(s => {
-      const k = s.textContent.trim(); if (!PICS[k]) return;
+    const spans = [...chips.querySelectorAll('span')].filter(o => PICS[o.textContent.trim()]);
+    const DUR = 5000;
+    const st2 = document.createElement('style');
+    st2.textContent = '.chips .chip-btn{position:relative;overflow:hidden}.chips .chip-btn.on.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:chipbar ' + DUR + 'ms linear forwards}.duo-stage:hover~.chips .chip-btn.on.run::after,.chips:hover .chip-btn.on.run::after{animation-play-state:paused}@keyframes chipbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}';
+    document.head.appendChild(st2);
+    let idx = -1, timer = 0, left = DUR, startAt = 0, paused = false;
+    const select = (i, ev, auto) => {
+      const s = spans[i], k = s.textContent.trim();
+      if (!auto && cur === k) { cur = null; idx = -1; spans.forEach(o => { o.classList.remove('on', 'run'); o.setAttribute('aria-pressed', 'false'); }); show(orig.src, orig.alt, 'traces', '', ev); schedule(DUR); return; }
+      cur = k; idx = i;
+      spans.forEach(o => { o.classList.toggle('on', o === s); o.classList.remove('run'); o.setAttribute('aria-pressed', o === s ? 'true' : 'false'); });
+      if (!reduce) { void s.offsetWidth; s.classList.add('run'); }
+      show(U(PICS[k][0]), PICS[k][1], PICS[k][2], k, ev);
+      schedule(DUR);
+    };
+    function schedule(ms) { clearTimeout(timer); if (reduce) return; left = ms; startAt = performance.now(); if (!paused) timer = setTimeout(() => select((idx + 1) % spans.length, null, true), ms); }
+    const pause = () => { if (paused) return; paused = true; clearTimeout(timer); left = Math.max(400, left - (performance.now() - startAt)); };
+    const resume = () => { if (!paused) return; paused = false; schedule(left); };
+    [stage, chips].forEach(el => { el.addEventListener('pointerenter', pause); el.addEventListener('pointerleave', resume); });
+    chips.addEventListener('focusin', pause); chips.addEventListener('focusout', resume);
+    document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!timer) schedule(idx < 0 ? 2500 : left); } else { clearTimeout(timer); timer = 0; } }, { threshold: .35 }).observe(stage);
+    spans.forEach((s, i) => {
+      const k = s.textContent.trim();
       s.classList.add('chip-btn'); s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-pressed', 'false');
       s.addEventListener('pointerenter', () => { const im = new Image(); im.src = U(PICS[k][0]); }, { once: true });
-      const act = ev => {
-        if (cur === k) { cur = null; spans.forEach(o => { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); }); show(orig.src, orig.alt, 'traces', '', ev); return; }
-        cur = k; spans.forEach(o => { o.classList.toggle('on', o === s); o.setAttribute('aria-pressed', o === s ? 'true' : 'false'); });
-        show(U(PICS[k][0]), PICS[k][1], PICS[k][2], k, ev);
-      };
-      s.addEventListener('click', act);
-      s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      s.addEventListener('click', ev => select(i, ev, false));
+      s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i, null, false); } });
     });
+    /* preload all topic photos once the section is near, so auto-play switches instantly */
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { spans.forEach(s => { const im = new Image(); im.src = U(PICS[s.textContent.trim()][0]); }); o.disconnect(); } }, { rootMargin: '400px' }).observe(stage);
   }
 }
