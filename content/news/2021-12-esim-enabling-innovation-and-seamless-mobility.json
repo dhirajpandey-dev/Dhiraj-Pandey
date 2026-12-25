@@ -1,9 +1,15 @@
 {
-  "title": "eSIM — enabling innovation and seamless mobility",
+  "title": "eSIM- Enabling innovation and seamless mobility",
   "category": "Article",
   "date": "2021-12-22",
-  "summary": "M2M connectivity for real-time data and analytics.",
-  "body": "",
-  "gallery": [],
+  "summary": "M2M connectivity for real-time data and analytics",
+  "cover": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1759753928052x705511101179308700/eSIM-Europe-p1-what-is-eSIM-2-1.jpg",
+  "body": "Connected cars hold a major chunk of ESIM use cases in the global market. In India, besides the AIS-140 mandated emergency button and location tracking applications, Connectivity is now embracing the gamut of other solutions offered by ESIMs. As of date, ESIMs can offer infotainment and other analytics solutions like maintaining temperature, fuel level alerts, air-conditioning, speed alerts, battery notifications, security alerts, among other value-added services for a better customer experience.\nWith the alarming need for safety and security in the transit of goods and people, connectivity has become the need of the hour. The Ministry of Road Transport & Highways (MoRTH) introduced the Automotive Industry Standard 140 (AIS-140) for commercial vehicles to enforce location tracking for increased safety.\n\nThe standard mandates real-time vehicle tracking, powered by camera surveillance, emergency buttons, along with vehicle health and maintenance monitoring. The capabilities of ESIM with multi-profile, remote, automatic, device-assisted network switching have become an important component of the Automobile industry for a seamless move towards the mobility era.\n\nPhysical SIMs are vulnerable to tampering, theft and dislocation, whereas Root-of-Trust enabled embedded SIM (ESIM) offers dispersed assets, remote management, high-quality service-enabled M2M connectivity and complete security in the mobility domain. Environmentally robust embedded SIMs (ESIMs) are tamper-proof, factory-ready machine solderable cards with higher resistance levels and an expanded temperature range from -40°C to +105°C, reducing the corrosion and impact caused by vibrations, leading to a longer lifespan. The ESIM lifecycle management portal enables quick access to plan change, activation and related diagnostic functions, making it convenient and cost-effective to manage the services over-the-air from any location. The automatic network switching capability of ESIM ensures critical connectivity during network outages, meeting local connectivity requirements, and monitoring QoS in poor connectivity zones, thus providing seamless connectivity at all times.\nAs the vehicle connectivity takes the Telematics world by storm, ESIM offers great flexibility to the users to choose among operators, access remote over-the-air connectivity with encrypted communication, and adhere to compliance and regulations. ESIMs are emerging as major players in the mobility segment with the rising prominence of vehicle connectivity along with the IoT revolution, thus building intelligent connectivity into connected automobile solutions.",
+  "gallery": [
+    {
+      "image": "https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=1600,fit=scale-down/f1758724353772x966113103136538000/Connected-Car-e1643710526369.webp",
+      "caption": ""
+    }
+  ],
   "featured": false
 }
