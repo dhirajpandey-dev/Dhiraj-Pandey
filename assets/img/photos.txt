@@ -1,8 +1,8 @@
 # Website photos: name  Unsplash-photo-id
 # Change an id here, then run the "Download website photos" workflow on the same branch.
+# smart-utilities.jpg is a custom photo (smart electricity meter) uploaded directly, so it is not listed here.
 connected-vehicles   photo-1627912814975-2ee0fd34fa38
 healthcare           photo-1666214280352-db292c05fd80
-smart-utilities      photo-1604177420682-0c840feb01de
 surveillance         photo-1665655034566-d0f219bd23b3
 smart-infrastructure photo-1644199187611-90eb12b874a3
 smart-wearables      photo-1705777299734-00fb234ca7b5
