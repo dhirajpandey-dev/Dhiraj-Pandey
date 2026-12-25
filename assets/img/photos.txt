@@ -2,10 +2,10 @@
 # Change an id here, then run the "Download website photos" workflow on the same branch.
 connected-vehicles   photo-1627912814975-2ee0fd34fa38
 healthcare           photo-1666214282459-c7dff167ecc0
-smart-utilities      photo-1780922576334-8f8d4e8740cf
-surveillance         photo-1589935447067-5531094415d1
-smart-infrastructure photo-1590592177272-0e9fe7cda540
-smart-wearables      photo-1561212942-0d77ee345b35
+smart-utilities      photo-1622801179563-94f5aa9a1c6d
+surveillance         photo-1665655034566-d0f219bd23b3
+smart-infrastructure photo-1644199187611-90eb12b874a3
+smart-wearables      photo-1705777299734-00fb234ca7b5
 ais-140              photo-1759674406716-9645dcddd353
 home-why             photo-1782338938777-908f4e1db3be
 track-and-trace      photo-1635774152029-17bf0a3e1cb4
