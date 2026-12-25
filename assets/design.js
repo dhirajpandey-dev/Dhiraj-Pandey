@@ -61,7 +61,7 @@ const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) {
   }, true));
 }
 
-/* ---------- 22. HERO: PEARL GLOBE WITH GLOWING CITY SPIKES ---------- */
+/* ---------- 22. HERO: PEARL GLOBE — GLOWING CONNECTIONS FROM INDIA TO THE WORLD ---------- */
 {
   const stage = $('#gStage'), cv = $('#pearlGlobe');
   if (stage && cv && GEO.globe) {
@@ -73,7 +73,10 @@ const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) {
       for (let k = 0; k < n; k++, idx++) if (cells[idx] && lat <= 76 && (!coarse || (k + Math.round(lat / G.step)) % 2 === 0)) { const la = lat * D; land.push([Math.cos(la), Math.sin(la), (-180 + (k + .5) * 360 / n) * D]); }
     }
     // cities that get a light spike (New Delhi is the hub)
-    const CITY = [[28.6, 77.2, 1], [19.1, 72.9], [12.97, 77.6], [22.6, 88.4], [25.2, 55.3], [1.35, 103.8], [51.5, -.1], [50.1, 8.7], [-26.2, 28], [-1.3, 36.8], [6.5, 3.4], [30, 31.2], [35.7, 139.7], [22.3, 114.2], [-33.9, 151.2], [40.7, -74], [-23.5, -46.6], [55.8, 37.6], [37.8, -122.4]].map(([la, lo, hub], i) => ({ la: la * D, lo: lo * D, hub: !!hub, h: hub ? .62 : .26 + ((i * 37) % 11) / 11 * .3, ph: i * .7 }));
+    // India (New Delhi) is the hub; every connection starts there and lands on a city somewhere in the world
+    const HUB = { la: 28.6 * D, lo: 77.2 * D };
+    const DEST = [[51.5, -.1], [50.1, 8.7], [55.8, 37.6], [25.2, 55.3], [30, 31.2], [-1.3, 36.8], [-26.2, 28], [6.5, 3.4], [1.35, 103.8], [22.3, 114.2], [35.7, 139.7], [-33.9, 151.2], [-36.8, 174.8], [40.7, -74], [37.8, -122.4], [19.4, -99.1], [-23.5, -46.6], [-33.4, -70.6], [43.7, -79.4], [64.1, -21.9], [13.7, 100.5], [24.7, 46.7], [41, 29], [-6.2, 106.8]]
+      .map(([la, lo], i) => ({ la: la * D, lo: lo * D, ph: (i * .41) % 1, sp: 2600 + (i * 373) % 1600 }));
     const x = cv.getContext('2d'), reduceM = reduce;
     let S = 0, R = 0, cx = 0, cy = 0, dpr = 1, vis = true, mx = 0, my = 0, t0 = performance.now(), last = 0;
     const minGap = coarse ? 31 : 0;
@@ -116,17 +119,19 @@ const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) {
     new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) requestAnimationFrame(frame); }).observe(stage);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && vis) requestAnimationFrame(frame); });
 
-    let lam0 = 60 * D, cP = 1, sP = 0;
+    let lam0 = 70 * D, cP = 1, sP = 0;
     const proj = (la, lo) => { const d = lo - lam0, cl = Math.cos(la), sl = Math.sin(la), cd = Math.cos(d); return [cx + R * cl * Math.sin(d), cy - R * (cP * sl - sP * cl * cd), sP * sl + cP * cl * cd]; };
     const slerp = (a, b, t) => { const v = (la, lo) => [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)]; const A = v(a.la, a.lo), B = v(b.la, b.lo), w = Math.acos(Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])) || 1e-6; const s1 = Math.sin((1 - t) * w) / Math.sin(w), s2 = Math.sin(t * w) / Math.sin(w), P = [A[0] * s1 + B[0] * s2, A[1] * s1 + B[1] * s2, A[2] * s1 + B[2] * s2]; return [Math.atan2(P[2], Math.hypot(P[0], P[1])), Math.atan2(P[1], P[0])]; };
-    const trails = []; let lastTrail = 0;
+    const SEG = 28;
+    DEST.forEach(d => { const dist = Math.acos(Math.min(1, Math.sin(HUB.la) * Math.sin(d.la) + Math.cos(HUB.la) * Math.cos(d.la) * Math.cos(d.lo - HUB.lo))); d.lift = .06 + .2 * dist / Math.PI; d.path = []; for (let s2 = 0; s2 <= SEG; s2++) { const u = s2 / SEG; d.path.push([...slerp(HUB, d, u), 1 + d.lift * Math.sin(Math.PI * u)]); } });
+    const lifted = (la, lo, lf) => { const P = proj(la, lo); return [cx + (P[0] - cx) * lf, cy + (P[1] - cy) * lf, P[2], P]; };
 
     function frame(now) {
       if (!vis || document.hidden) return;
       requestAnimationFrame(frame);
       if (minGap && now - last < minGap) return; last = now;
-      const t = now - t0;
-      lam0 = (60 + (reduceM ? 0 : t * .005) + mx * 22) * D; const phi = (14 - my * 14) * D; cP = Math.cos(phi); sP = Math.sin(phi);
+      const t = Math.max(0, now - t0);
+      lam0 = (70 + (reduceM ? 0 : t * .004) + mx * 22) * D; const phi = (14 - my * 14) * D; cP = Math.cos(phi); sP = Math.sin(phi);
       x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(base, 0, 0); x.setTransform(dpr, 0, 0, dpr, 0, 0);
       // land dots, grouped by colour so the canvas draws a few batches instead of thousands of dots
       for (const b of BK) b.length = 0;
@@ -139,36 +144,36 @@ const unRuns = s => { const out = []; let v = 0; for (const r of s.split(',')) {
       }
       for (let k = 0; k < BK.length; k++) { const b = BK[k]; if (!b.length) continue; x.fillStyle = PAL[k]; x.beginPath(); for (let i = 0; i < b.length; i += 3) x.rect(b[i], b[i + 1], b[i + 2], b[i + 2]); x.fill(); }
       x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(top, 0, 0); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // light trails between cities (a short glowing streak travels along each arc)
-      if (!reduceM && t - lastTrail > 900) { lastTrail = t; const a = Math.random() < .6 ? CITY[0] : CITY[(Math.random() * CITY.length) | 0]; let b = CITY[1 + ((Math.random() * (CITY.length - 1)) | 0)]; if (b === a) b = CITY[5]; trails.push({ a, b, t, dur: 2400 }); }
+      // connections: faint arcs from India to every city, each with a glowing pulse travelling outwards
       x.lineCap = 'round';
-      for (let i = trails.length - 1; i >= 0; i--) {
-        const f = trails[i], p = (t - f.t) / f.dur; if (p > 1.25) { trails.splice(i, 1); continue; }
-        const head = Math.min(1, p), tail = Math.max(0, p - .35), fade = p > 1 ? 1 - (p - 1) / .25 : 1;
-        let prev = null;
-        for (let s = 0; s <= 14; s++) {
-          const u = tail + (head - tail) * s / 14, [la, lo] = slerp(f.a, f.b, u), P = proj(la, lo), lf = 1 + .2 * Math.sin(Math.PI * u);
-          const X = cx + (P[0] - cx) * lf, Y = cy + (P[1] - cy) * lf;
-          if (prev && P[2] > -.1) { x.strokeStyle = `rgba(110,215,170,${(s / 14) * .85 * fade})`; x.lineWidth = .6 + 1.8 * s / 14; x.beginPath(); x.moveTo(prev[0], prev[1]); x.lineTo(X, Y); x.stroke(); }
-          prev = P[2] > -.1 ? [X, Y] : null;
-          if (s === 14 && prev && p < 1) { const gs = 18; x.drawImage(glow, X - gs / 2, Y - gs / 2, gs, gs); }
+      const hubP = proj(HUB.la, HUB.lo);
+      for (const d of DEST) {
+        const pts = d.path.map(([la, lo, lf]) => lifted(la, lo, lf));
+        // faint arc (hidden where it passes behind the globe)
+        x.strokeStyle = 'rgba(30,150,150,.38)'; x.lineWidth = 1.1; x.beginPath(); let on = false;
+        for (const q of pts) { const vis2 = q[2] > -.15 || Math.hypot(q[0] - cx, q[1] - cy) > R; if (vis2) { on ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); on = true; } else on = false; }
+        x.stroke();
+        // travelling pulse
+        const u = reduceM ? .999 : ((t / d.sp) + d.ph) % 1.25, head = Math.min(1, u) * SEG, tailLen = 7;
+        if (u <= 1) for (let k = Math.max(0, Math.floor(head - tailLen)); k < head && k < SEG; k++) {
+          const A = pts[k], B = pts[k + 1]; const ok = q => q[2] > -.15 || Math.hypot(q[0] - cx, q[1] - cy) > R; if (!ok(A) || !ok(B)) continue;
+          const f = 1 - (head - k) / tailLen; if (f <= 0) continue;
+          x.strokeStyle = `rgba(110,215,120,${.95 * f})`; x.lineWidth = 1 + 2.8 * f; x.beginPath(); x.moveTo(A[0], A[1]); x.lineTo(B[0], B[1]); x.stroke();
+        }
+        if (u <= 1) { const k = Math.min(SEG, Math.floor(head)), q = pts[k]; if (q[2] > -.15 || Math.hypot(q[0] - cx, q[1] - cy) > R) x.drawImage(glow, q[0] - 12, q[1] - 12, 24, 24); }
+        // end point: soft glow, flashing brighter when a pulse lands
+        const E = pts[SEG]; if (E[3][2] > .05) {
+          const land = u > 1 ? 1 - (u - 1) / .25 : u > .92 ? (u - .92) / .08 : 0, gs = 14 + 26 * land;
+          x.drawImage(glow, E[0] - gs / 2, E[1] - gs / 2, gs, gs);
+          if (land > 0) { x.strokeStyle = `rgba(120,225,160,${.7 * land})`; x.lineWidth = 1.2; x.beginPath(); x.arc(E[0], E[1], 4 + (1 - land) * 12, 0, 7); x.stroke(); }
+          x.fillStyle = '#fff'; x.beginPath(); x.arc(E[0], E[1], 2, 0, 7); x.fill();
         }
       }
-      // glowing spikes
-      for (const c of CITY) {
-        const P = proj(c.la, c.lo); if (P[2] <= .08) continue;
-        const pulse = reduceM ? 1 : .72 + .28 * Math.sin(t / 650 + c.ph), h = c.h * pulse * (.55 + .45 * P[2]);
-        const ex = cx + (P[0] - cx) * (1 + h), ey = cy + (P[1] - cy) * (1 + h), u = c.hub ? 0 : Math.max(0, Math.min(1, (P[0] - cx + R) / (2 * R)));
-        const [r, g, b] = col(u), lg = x.createLinearGradient(P[0], P[1], ex, ey);
-        lg.addColorStop(0, `rgba(${r},${g},${b},.95)`); lg.addColorStop(.7, `rgba(${r},${g},${b},.35)`); lg.addColorStop(1, `rgba(${r},${g},${b},0)`);
-        const w = (c.hub ? 5 : 3.4) * (.6 + .4 * P[2]);
-        x.globalAlpha = .22; x.strokeStyle = lg; x.lineWidth = w * 3.2; x.beginPath(); x.moveTo(P[0], P[1]); x.lineTo(ex, ey); x.stroke(); x.globalAlpha = 1;
-        x.lineWidth = w; x.beginPath(); x.moveTo(P[0], P[1]); x.lineTo(ex, ey); x.stroke();
-        // ripple at the base and a glowing tip
-        const ph = ((t / 2200) + c.ph) % 1;
-        x.strokeStyle = `rgba(${r},${g},${b},${(1 - ph) * .6 * P[2]})`; x.lineWidth = 1.2; x.beginPath(); x.ellipse(P[0], P[1], 2 + ph * (c.hub ? 22 : 13), (2 + ph * (c.hub ? 22 : 13)) * (.35 + .65 * P[2]), Math.atan2(P[1] - cy, P[0] - cx) + Math.PI / 2, 0, 7); x.stroke();
-        const gs = (c.hub ? 44 : 30) * (.6 + .4 * P[2]) * (.85 + .15 * pulse); x.drawImage(glow, ex - gs / 2, ey - gs / 2, gs, gs);
-        x.fillStyle = '#fff'; x.beginPath(); x.arc(P[0], P[1], c.hub ? 3.2 : 2.2, 0, 7); x.fill();
+      // India hub: strong glow with ripples
+      if (hubP[2] > 0) {
+        for (let r2 = 0; r2 < 3; r2++) { const ph = ((t / 2400) + r2 / 3) % 1; x.strokeStyle = `rgba(116,196,33,${(1 - ph) * .7})`; x.lineWidth = 1.6; x.beginPath(); x.ellipse(hubP[0], hubP[1], 4 + ph * 30, (4 + ph * 30) * (.35 + .65 * hubP[2]), Math.atan2(hubP[1] - cy, hubP[0] - cx) + Math.PI / 2, 0, 7); x.stroke(); }
+        const gs = 54 + 10 * Math.sin(t / 500); x.drawImage(glow, hubP[0] - gs / 2, hubP[1] - gs / 2, gs, gs);
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(hubP[0], hubP[1], 3.6, 0, 7); x.fill();
       }
     }
     requestAnimationFrame(frame);
