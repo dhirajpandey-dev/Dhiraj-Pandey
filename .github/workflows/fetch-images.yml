@@ -19,7 +19,14 @@ jobs:
             curl -fsSL "https://images.unsplash.com/$2?fm=jpg&fit=crop&crop=entropy&w=2400&h=1440&q=85" -o "assets/img/$1.jpg"
             echo "added  $1.jpg"
           }
-          get connected-vehicles   photo-1766785368863-f2188a8c8b32
+          # swap: replaces an older photo with a newer chosen one (runs once per photo)
+          swap() {
+            if [ "$(cat "assets/img/.$1.src" 2>/dev/null)" = "$2" ]; then echo "keep   $1.jpg (already the new photo)"; return; fi
+            curl -fsSL "https://images.unsplash.com/$2?fm=jpg&fit=crop&w=2400&h=1440&q=85" -o "assets/img/$1.jpg"
+            echo "$2" > "assets/img/.$1.src"
+            echo "new    $1.jpg"
+          }
+          swap connected-vehicles  photo-1627912814975-2ee0fd34fa38
           get healthcare           photo-1758691462668-046fd85ceac9
           get smart-utilities      photo-1509391111737-9b07f052f6b6
           get surveillance         photo-1758461265346-db7c11c0cde7
@@ -34,4 +41,4 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/img
-          git diff --cached --quiet && echo "Nothing new to save" || (git commit -m "Add website photos to assets/img" && git push)
+          git diff --cached --quiet && echo "Nothing new to save" || (git commit -m "Update website photos in assets/img" && git push)
