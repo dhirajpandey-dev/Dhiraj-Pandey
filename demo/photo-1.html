@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo 1 – Connected Vehicles with live connection layer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",Arial,sans-serif;background:#eef3f8;color:#0b2233;padding:32px 20px 60px}
+h1{text-align:center;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.04em}
+p.i{text-align:center;color:#5d7385;margin:8px auto 28px;max-width:700px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:28px}
+figure{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #dbe6f0;box-shadow:0 22px 44px -28px rgba(11,34,51,.45)}
+.ph{position:relative;aspect-ratio:5/3;background:#dbe6f0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph canvas{position:absolute;inset:0;width:100%;height:100%}
+.ph .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,60,90,.05),rgba(0,70,110,.22))}
+figcaption{padding:16px 18px 18px;font-size:15.5px}figcaption b{color:#007bd3}figcaption span{display:block;color:#5d7385;font-size:14px;margin-top:4px}
+.cur figcaption b{color:#c25400}
+.cur{max-width:520px;margin:0 auto}
+</style>
+</head>
+<body>
+<h1>Photo 1: Connected Vehicles</h1>
+<p class="i">A real highway photo with a live, animated connection layer on top: glowing rings under the cars, links between them and data pulses travelling along. Watch for a few seconds.</p>
+<div class="wrap">
+  <figure class="cur"><div class="ph"><img src="/.netlify/images?url=/assets/img/connected-vehicles.jpg&w=1200&h=720&fit=cover" alt=""></div><figcaption><b>Current photo</b><span>Truck on a Western highway at dusk.</span></figcaption></figure>
+  <figure><div class="ph" data-mode="persp" data-cars="15,89;32,69;37,80;45,59;65,57;69,80;84,67;91,76" data-tower="57,36"><img src="https://images.unsplash.com/photo-1627912814975-2ee0fd34fa38?auto=format&fit=crop&w=1600&h=960&q=80" alt=""><div class="tint"></div><canvas></canvas></div>
+    <figcaption><b>Option A</b> · Busy city highway, connected<span>Daytime multi-lane highway full of cars and trucks. Every vehicle gets a glowing ring and they link to each other and to a roadside tower, like the picture on your current site, but live and sharper.</span></figcaption></figure>
+  <figure><div class="ph" data-mode="top" data-cars="59,9;41,31;85,35;74,55;53,60;20,65;11,76;31,87" data-tower=""><img src="https://images.unsplash.com/photo-1521706887145-1c0edacadb25?auto=format&fit=crop&w=1600&h=960&q=80" alt=""><div class="tint"></div><canvas></canvas></div>
+    <figcaption><b>Option B</b> · Aerial highway, connected<span>A top-down view of a tree-lined highway. Circular radar rings pulse around the vehicles and a network of glowing links connects them. Very techy and clean.</span></figcaption></figure>
+</div>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.ph[data-cars]').forEach((ph, n) => {
+    const cv = ph.querySelector('canvas'), x = cv.getContext('2d'), persp = ph.dataset.mode === 'persp';
+    const cars = ph.dataset.cars.split(';').map(s => s.split(',').map(Number));
+    const tower = ph.dataset.tower ? ph.dataset.tower.split(',').map(Number) : null;
+    // links: each car to its two nearest neighbours, plus tower links
+    const links = [];
+    cars.forEach((a, i) => cars.map((b, j) => [j, Math.hypot(a[0] - b[0], a[1] - b[1])]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 2).forEach(([j]) => { if (!links.some(([p, q]) => p === j && q === i)) links.push([i, j]); }));
+    let W = 0, H = 0, dpr = 1, vis = true;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = ph.clientWidth; H = ph.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) requestAnimationFrame(f); }).observe(ph);
+    const P = c => [c[0] / 100 * W, c[1] / 100 * H];
+    const t0 = performance.now() + n * 700;
+    function f(now) {
+      if (!vis) return; requestAnimationFrame(f);
+      const t = Math.max(0, now - t0) / 1000; x.clearRect(0, 0, W, H);
+      x.lineCap = 'round';
+      // links with travelling data pulses
+      links.forEach(([i, j], k) => {
+        const [ax, ay] = P(cars[i]), [bx, by] = P(cars[j]);
+        x.strokeStyle = 'rgba(120,240,220,.45)'; x.lineWidth = 1.2; x.setLineDash([4, 6]); x.lineDashOffset = -t * 18; x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke(); x.setLineDash([]);
+        const u = reduce ? .5 : (t * .45 + k * .27) % 1, px = ax + (bx - ax) * u, py = ay + (by - ay) * u;
+        const g = x.createRadialGradient(px, py, 0, px, py, 9); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.4, 'rgba(140,255,200,.8)'); g.addColorStop(1, 'rgba(19,179,160,0)');
+        x.fillStyle = g; x.beginPath(); x.arc(px, py, 9, 0, 7); x.fill();
+      });
+      // tower: signal arcs and beams to cars
+      if (tower) {
+        const [tx, ty] = P(tower);
+        for (let r = 0; r < 3; r++) { const ph2 = ((t * .6) + r / 3) % 1; x.strokeStyle = `rgba(140,255,210,${(1 - ph2) * .8})`; x.lineWidth = 2; x.beginPath(); x.arc(tx, ty, 6 + ph2 * 46, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); }
+        cars.forEach((c, i) => { if (i % 2) return; const [cx, cy] = P(c); const g = x.createLinearGradient(tx, ty, cx, cy); g.addColorStop(0, 'rgba(140,255,210,.55)'); g.addColorStop(1, 'rgba(140,255,210,0)'); x.strokeStyle = g; x.lineWidth = 1; x.beginPath(); x.moveTo(tx, ty); x.lineTo(cx, cy); x.stroke(); });
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(tx, ty, 4, 0, 7); x.fill();
+      }
+      // rings under every car
+      cars.forEach((c, i) => {
+        const [cx, cy] = P(c), s = persp ? .45 + c[1] / 100 * .9 : 1, base = (persp ? 34 : 30) * s * W / 900;
+        for (let r = 0; r < 2; r++) {
+          const ph2 = reduce ? .4 : ((t * .55) + i * .13 + r / 2) % 1, rr = base * (.55 + ph2 * .9);
+          x.strokeStyle = `rgba(120,245,215,${(1 - ph2) * .9})`; x.lineWidth = 2 * s;
+          x.beginPath(); x.ellipse(cx, cy + (persp ? 6 * s : 0), rr, persp ? rr * .34 : rr, 0, 0, 7); x.stroke();
+        }
+        const g = x.createRadialGradient(cx, cy, 0, cx, cy, base * .7); g.addColorStop(0, 'rgba(120,245,215,.35)'); g.addColorStop(1, 'rgba(120,245,215,0)');
+        x.fillStyle = g; x.beginPath(); x.ellipse(cx, cy + (persp ? 6 * s : 0), base * .7, persp ? base * .24 : base * .7, 0, 0, 7); x.fill();
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy - (persp ? 4 * s : 0), 2.2 * s, 0, 7); x.fill();
+      });
+    }
+    requestAnimationFrame(f);
+  });
+}
+</script>
+</body>
+</html>
