@@ -17,7 +17,12 @@ html[data-theme="dark"]{
 html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
 
 /* smooth colour change while switching */
-html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,fill .3s ease,stroke .3s ease!important}
+/* light/dark switch: one page-wide cross-fade, the knob slides on its own layer */
+html.theme-vt *,html.theme-vt *::before,html.theme-vt *::after{transition:none!important}
+html.theme-vt .theme-toggle .tt-knob{view-transition-name:theme-knob}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease-in-out}
+::view-transition-group(theme-knob){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-old(theme-knob),::view-transition-new(theme-knob){animation-duration:.5s}
 
 /* ---- cards and panels that were white ---- */
 html[data-theme="dark"] :is(.dropdown,.pill,.console,.float-chip,.tile,.panel,.row img,.contact,.perk .icon,.phone .cc,.socials a,.crumbs,.stage,.band,.pair .c,.pair .s,.slide,.c-ctrl button,.rel,.card,.chips span,.bigstats,.vtabs-nav button,.pane,.seg-tabs,.tbl-wrap,.leader,.award,.filters button,.item:hover,.toc,.legal,.file-drop,.hub-node,.gimg,.jobrow,.empty-card,.job-card,.search input,.field input,.field select,.field textarea,.yr-select select,.job-tools select){background-color:var(--surface)}
