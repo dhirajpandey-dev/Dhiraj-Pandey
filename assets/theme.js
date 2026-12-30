@@ -8,12 +8,27 @@
     btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
     btn.title = d ? 'Light mode' : 'Dark mode';
   }
-  function toggle() {
-    root.classList.add('theme-anim');
+  function apply() {
     if (isDark()) delete root.dataset.theme; else root.dataset.theme = 'dark';
     try { localStorage.setItem(KEY, isDark() ? 'dark' : 'light'); } catch (e) {}
     document.querySelectorAll('.theme-toggle').forEach(sync);
-    setTimeout(function () { root.classList.remove('theme-anim'); }, 350);
+  }
+  /* The whole page fades as one picture (cheap for the graphics card) instead of animating every element. */
+  var run = 0;
+  function toggle() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+    var id = ++run, done = function () { if (id === run) root.classList.remove('theme-vt'); };
+    root.classList.add('theme-vt');
+    if (document.startViewTransition) {
+      document.startViewTransition(apply).finished.then(done, done);
+      return;
+    }
+    // older browsers: a sheet in the old page colour fades away over the new theme
+    var veil = document.createElement('div');
+    veil.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;background:' + (isDark() ? '#0b1622' : '#f6f9fc') + ';transition:opacity .45s ease';
+    document.body.appendChild(veil); apply();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { veil.style.opacity = '0'; done(); }); });
+    setTimeout(function () { veil.remove(); }, 600);
   }
   function add() {
     var bar = document.querySelector('.nav-right');
