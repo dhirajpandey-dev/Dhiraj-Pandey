@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
+<script>try{if(localStorage.getItem('sensorise-theme')==='dark'){document.documentElement.dataset.theme='dark';document.documentElement.style.background='#0b1622';document.querySelector('meta[name=color-scheme]').content='dark'}}catch(e){}</script>
 <script>(function(){var M={"connected-vehicles": "photo-1766785368863-f2188a8c8b32", "healthcare": "photo-1758691462668-046fd85ceac9", "smart-utilities": "photo-1509391111737-9b07f052f6b6", "surveillance": "photo-1758461265346-db7c11c0cde7", "smart-infrastructure": "photo-1782743549510-926bf57fc98c", "smart-wearables": "photo-1762768752302-8b7a2a04b68e", "ais-140": "photo-1759674406716-9645dcddd353", "home-why": "photo-1782338938777-908f4e1db3be", "track-and-trace": "photo-1780000291226-53f5543c1bfb", "intelligent-villages": "photo-1633410195091-bd66114cef5f"};
 function fb(i){var s=i.getAttribute('src')||'',m=s.match(/assets\/img\/([\w-]+)\.jpg/);if(!m||!M[m[1]]||i.dataset.fb)return;i.dataset.fb=1;
 var w=(s.match(/[?&]w=(\d+)/)||[])[1]||1600,h=(s.match(/[?&]h=(\d+)/)||[])[1]||900;
@@ -27,6 +28,7 @@ if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',func
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/style-2.css">
+<link rel="stylesheet" href="assets/theme-dark.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sensorise.net/"}, {"@type": "ListItem", "position": 2, "name": "Industries", "item": "https://sensorise.net/connected-vehicles.html"}, {"@type": "ListItem", "position": 3, "name": "Surveillance", "item": "https://sensorise.net/surveillance.html"}]}</script>
 </head>
 <body>
@@ -149,7 +151,7 @@ if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',func
           <li><a href="tel:+911244391926">+91 - 1244391926</a></li>
           <li><a href="tel:+918744078381">+91 - 8744078381</a></li>
           <li><a href="mailto:sales@sensorise.net">sales@sensorise.net</a></li>
-          <li>Mon - Sat: 8:00 - 20:00<br>Holidays</li>
+          <li>Mon - Sat: 8:00 - 20:00<br><a href="holidays.html">Holidays</a></li>
           <li><a href="https://senselcm.sensorise.net/SenseLCM-staging/loginPage?concurrentLoginerror" target="_blank" rel="noopener">SenseLCM login</a></li>
         </ul>
       </div>

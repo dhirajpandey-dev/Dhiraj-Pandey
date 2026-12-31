@@ -10,6 +10,8 @@
   }
   function apply() {
     if (isDark()) delete root.dataset.theme; else root.dataset.theme = 'dark';
+    root.style.background = '';
+    var cs = document.querySelector('meta[name=color-scheme]'); if (cs) cs.content = isDark() ? 'dark' : 'only light';
     try { localStorage.setItem(KEY, isDark() ? 'dark' : 'light'); } catch (e) {}
     document.querySelectorAll('.theme-toggle').forEach(sync);
   }
