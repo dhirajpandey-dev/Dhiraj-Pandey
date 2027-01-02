@@ -59,3 +59,11 @@ html[data-theme="dark"] header .logo::after{background:linear-gradient(90deg,#a5
 main{overflow-x:clip}
 .nav-btn{white-space:nowrap;flex:none}
 @media(min-width:1081px) and (max-width:1240px){.menu{gap:0}.menu>li>a{padding:10px 11px;font-size:.98rem}header .logo img{height:48px}.nav-right{gap:12px}}
+/* contact us page */
+.cu h2,.cu-off h2{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:22px}.cu .perks{margin-top:0}
+.cu{padding:64px 0}.cu .perk a,.cu .perk span{display:block;font-size:1.02rem;color:var(--muted);line-height:1.6}.cu .perk a:hover,footer .foot-grid h3 a:hover{color:var(--blue)}footer .foot-grid h3 a{color:inherit;font:inherit;letter-spacing:inherit}
+.cu-off{padding:64px 0 90px}.offices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.office{display:flex;gap:18px;padding:26px;border-radius:20px;background:#fff;border:1px solid var(--line)}.office .icon{flex:none}.office h3{font-size:1.15rem;margin-bottom:8px}.office address{font-style:normal;color:var(--muted);line-height:1.6}
+.of-map{display:inline-block;margin-top:12px;font-weight:600;color:var(--blue)}.of-map:hover{text-decoration:underline}
+html[data-theme="dark"] .office{background:#0e1c2a}
+@media(max-width:900px){.offices{grid-template-columns:1fr}.cu,.cu-off{padding:44px 0}}
