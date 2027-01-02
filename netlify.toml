@@ -133,6 +133,14 @@
   to = "/refund-and-cancellation-policy.html"
   status = 301
 [[redirects]]
+  from = "/contact"
+  to = "/contact-us.html"
+  status = 301
+[[redirects]]
+  from = "/holidays"
+  to = "/holidays.html"
+  status = 301
+[[redirects]]
   from = "/whistleblower"
   to = "/whistleblower.html"
   status = 301

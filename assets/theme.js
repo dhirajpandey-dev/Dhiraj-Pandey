@@ -10,6 +10,8 @@
   }
   function apply() {
     if (isDark()) delete root.dataset.theme; else root.dataset.theme = 'dark';
+    root.style.background = '';
+    var cs = document.querySelector('meta[name=color-scheme]'); if (cs) cs.content = isDark() ? 'dark' : 'only light';
     try { localStorage.setItem(KEY, isDark() ? 'dark' : 'light'); } catch (e) {}
     document.querySelectorAll('.theme-toggle').forEach(sync);
   }
@@ -30,15 +32,19 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { veil.style.opacity = '0'; done(); }); });
     setTimeout(function () { veil.remove(); }, 600);
   }
-  function add() {
-    var bar = document.querySelector('.nav-right');
-    if (!bar || bar.querySelector('.theme-toggle')) return;
+  function make(cls) {
     var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'theme-toggle'; btn.innerHTML = '<span class="tt-knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>';
+    btn.type = 'button'; btn.className = 'theme-toggle ' + cls; btn.innerHTML = '<span class="tt-knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>';
     btn.addEventListener('click', toggle);
     sync(btn);
-    // one switch that stays visible on every screen size: just before "Get in touch" (or the menu button on phones)
-    bar.insertBefore(btn, bar.querySelector('.nav-btn') || bar.querySelector('#burger'));
+    return btn;
+  }
+  function add() {
+    if (document.querySelector('.theme-toggle')) return;
+    /* large screens: in the top bar; phones and tablets: beside the menu button. CSS shows only one. */
+    var top = document.querySelector('.tb-right'), bar = document.querySelector('.nav-right');
+    if (top) top.appendChild(make('tt-top'));
+    if (bar) bar.insertBefore(make('tt-bar'), bar.querySelector('#burger'));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
