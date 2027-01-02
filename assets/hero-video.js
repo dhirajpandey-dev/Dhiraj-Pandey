@@ -1,14 +1,15 @@
 /* Home page video banner.
    To use a different video: replace assets/video/hero.mp4, hero-mobile.mp4 and hero-poster.jpg,
-   then set how many seconds each scene lasts and its label below. */
+   then set how many seconds each scene lasts and its label below.
+   Footage: Mixkit, Stock Video Free License (clips 41540, 2034, 41537, 4765, 827). */
 (function () {
   var SCENE_SECONDS = 5;
   var SCENES = [
     ['Connected Vehicles', 'connected-vehicles.html'],
-    ['Intelligent Villages', 'intelligent-villages.html'],
-    ['Smart Utilities', 'smart-utilities.html'],
+    ['Smart Infrastructure', 'smart-infrastructure.html'],
     ['State Backend Solution', 'ais-140-backend.html'],
-    ['Telecom Card Solutions', 'telecom-cards.html']
+    ['Healthcare', 'healthcare.html'],
+    ['Intelligent Villages', 'intelligent-villages.html']
   ];
   var v = document.getElementById('vhVideo'), tag = document.getElementById('vhTag'), btn = document.getElementById('vhPause');
   if (!v) return;
