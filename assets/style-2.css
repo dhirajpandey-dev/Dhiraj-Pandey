@@ -15,7 +15,7 @@
 .vh-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .vhero .ghero-in{position:relative;z-index:2;flex:none}
 .vhero h1,.hero.vhero p.lead,.vhero .tlink{color:#fff}.hero.vhero p.lead{opacity:.94}.vhero h1 .grad-text{background:linear-gradient(110deg,#a5e35c,#4fd8c6 55%,#6cc0ff);-webkit-background-clip:text;background-clip:text}.vhero .btn-primary{background:var(--grad);color:#fff}
-.vh-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px}
+.vh-bar{display:flex;align-items:center;justify-content:flex-start;gap:20px;margin-top:44px}
 .vh-tag{color:#fff;font-weight:700;padding-left:14px;border-left:4px solid #74c421;line-height:1.5}.vh-tag:hover{text-decoration:underline}
 .vh-pause{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(6,24,36,.45);display:grid;place-items:center;cursor:pointer}.vh-pause svg{width:20px;height:20px;fill:#fff}
 .vh-pause .i-play,.vh-pause.is-paused .i-pause{display:none}.vh-pause.is-paused .i-play{display:block}
