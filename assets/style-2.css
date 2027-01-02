@@ -38,3 +38,20 @@
 @media(max-width:900px){.ghero.vhero{min-height:min(88vh,760px);padding:130px 0 32px}.vh-bar{margin-top:28px}}
 @media(max-width:900px){.vhero::after{background:linear-gradient(0deg,rgba(6,24,36,.72),rgba(6,24,36,.5))}}
 @media(max-width:900px){.ghero.vhero{justify-content:flex-end;align-items:stretch}}
+/* header: large logo, top bar with social icons, plain menu */
+header .nav{height:92px;transition:height .35s var(--ease)}header.scrolled .nav{height:72px}
+header .logo{position:relative;flex:none;--logo:url("https://f6609d33fbe0834326507448e2642e5f.cdn.bubble.io/cdn-cgi/image/f=auto,w=300,h=60,fit=contain,dpr=2/f1758730535978x183963458013830530/sensorise_logo.webp")}
+header .logo img{height:56px;width:auto;transition:height .35s var(--ease)}header.scrolled .logo img{height:44px}
+/* "connect & serve": same lettering as the logo, in the brand green and blue with a passing light */
+header .logo img{clip-path:polygon(0 0,100% 0,100% 67%,20.5% 67%,20.5% 100%,0 100%)}
+header .logo::after{content:"";position:absolute;inset:0;clip-path:inset(67% 0 0 20.5%);-webkit-mask:var(--logo) 0 0/100% 100% no-repeat;mask:var(--logo) 0 0/100% 100% no-repeat;background:linear-gradient(100deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 58%) 130% 0/300% 100% no-repeat,linear-gradient(90deg,#3f9a00 20%,#008f86 60%,#0069c2 100%);filter:drop-shadow(0 0 .35px #00697a);animation:tagLight 6s ease-in-out 1s infinite}
+@keyframes tagLight{0%{background-position:130% 0,0 0}35%,100%{background-position:-30% 0,0 0}}
+html[data-theme="dark"] header .logo::after{background:linear-gradient(90deg,#a5e35c 20%,#4fd8c6 60%,#6cc0ff 100%);filter:none}
+.topbar,.tb-in{height:42px}.tb-right{gap:18px}
+.tb-soc{display:flex;align-items:center;gap:14px;padding-left:18px;border-left:1px solid var(--line)}.tb-soc svg{width:16px;height:16px;fill:currentColor}.tb-soc a:hover{color:var(--blue)}
+.theme-toggle.tt-top{zoom:.72}
+.menu{gap:10px}.menu>li>a{font-size:1.03rem}
+@media(max-width:1080px){.theme-toggle.tt-top{display:none}header .nav,header.scrolled .nav{height:72px}header .logo img,header.scrolled .logo img{height:40px}}
+@media(min-width:1081px){.theme-toggle.tt-bar{display:none}}
+@media(max-width:400px){header .logo img,header.scrolled .logo img{height:34px}.nav-right{gap:10px}}
+@media(prefers-reduced-motion:reduce){header .logo::after{animation:none}}
