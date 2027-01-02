@@ -55,3 +55,5 @@ html[data-theme="dark"] header .logo::after{background:linear-gradient(90deg,#a5
 @media(min-width:1081px){.theme-toggle.tt-bar{display:none}}
 @media(max-width:400px){header .logo img,header.scrolled .logo img{height:34px}.nav-right{gap:10px}}
 @media(prefers-reduced-motion:reduce){header .logo::after{animation:none}}
+.socials svg,.tb-soc svg{fill-rule:evenodd}
+main{overflow-x:clip}
