@@ -57,3 +57,5 @@ html[data-theme="dark"] header .logo::after{background:linear-gradient(90deg,#a5
 @media(prefers-reduced-motion:reduce){header .logo::after{animation:none}}
 .socials svg,.tb-soc svg{fill-rule:evenodd}
 main{overflow-x:clip}
+.nav-btn{white-space:nowrap;flex:none}
+@media(min-width:1081px) and (max-width:1240px){.menu{gap:0}.menu>li>a{padding:10px 11px;font-size:.98rem}header .logo img{height:48px}.nav-right{gap:12px}}
