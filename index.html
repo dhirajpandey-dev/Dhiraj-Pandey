@@ -75,17 +75,18 @@ if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',func
 <main id="top">
 
 
-<section class="hero ghero">
-  <div class="mesh"><span class="blob b1"></span><span class="blob b2"></span></div>
-  <div class="wrap ghero-in ghero-grid">
+<section class="hero ghero vhero" id="vHero">
+  <video class="vh-video" id="vhVideo" poster="assets/video/hero-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/hero.mp4" data-src-small="assets/video/hero-mobile.mp4"></video>
+  <div class="wrap ghero-in">
     <div class="g-copy">
       <div class="pill reveal"><b>SUPPORTING MAKE IN INDIA</b></div>
       <h1 class="reveal d1">IoT &amp; M2M<br><span class="grad-text">Connectivity</span></h1>
       <p class="lead reveal d2">Bridging gaps in IoT infrastructure, technology, and services while actively contributing to the development of standards, policies, and regulations that shape the future of connected technologies</p>
       <div class="hero-ctas reveal d4"><a href="#contact" class="btn btn-primary">Get in Touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#contact" class="tlink" data-testsim>Buy Test SIM <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-    <div class="gstage reveal zoom d2" id="gStage" aria-hidden="true">
-      <canvas id="pearlGlobe"></canvas>
+    <div class="vh-bar">
+      <a class="vh-tag" id="vhTag" href="connected-vehicles.html">Connected Vehicles</a>
+      <button type="button" class="vh-pause" id="vhPause" aria-label="Pause video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
     </div>
   </div>
 </section>
@@ -215,6 +216,7 @@ if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',func
 <div class="logos"><div class="wrap logos-in"><h2>OUR PARTNERS</h2><div class="marquee"><div class="track rev" id="partners"></div></div></div></div>
 <script src="assets/geo.js" defer></script>
 <script src="assets/design.js" defer></script>
+<script src="assets/hero-video.js" defer></script>
 
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
